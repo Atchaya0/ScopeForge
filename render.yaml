@@ -18,5 +18,11 @@ services:
         value: openai/gpt-oss-20b
       - key: GROQ_API_KEY
         sync: false
+      - key: AI_BACKUP_PROVIDER
+        value: gemini
+      - key: AI_BACKUP_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
       - key: CORS_ORIGINS
         sync: false

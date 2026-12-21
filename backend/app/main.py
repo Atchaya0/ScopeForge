@@ -65,7 +65,7 @@ def create_app(rate_limit: int = 10) -> FastAPI:
     slots = asyncio.Semaphore(6)
     api.add_middleware(RequestGuard, limit=rate_limit)
     origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
-    api.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in origins if o.strip() != "*"],
+    api.add_middleware(CORSMiddleware, allow_origins=[o.strip().rstrip("/") for o in origins if o.strip() not in ("", "*")],
                        allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
     @api.exception_handler(RequestValidationError)

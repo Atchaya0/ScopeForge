@@ -124,15 +124,43 @@ class HostedProvider:
         raise ProviderError(failure)
 
 
-def configured_provider() -> HostedProvider | None:
-    provider = os.getenv("AI_PROVIDER", "groq").strip().lower()
+class ChainProvider:
+    """Try independent providers in order; each response is still validated by the server."""
+
+    def __init__(self, providers: list[HostedProvider]):
+        self.providers = providers
+        self.provider = providers[0].provider
+        self.model = providers[0].model
+        self.fallback = ", ".join(f"{p.provider}:{p.model}" for p in providers[1:])
+
+    async def structured(self, instruction: str, data: dict, schema: type[Model]) -> Model:
+        error = ProviderError("The AI provider was unavailable or returned invalid results.")
+        for provider in self.providers:
+            try:
+                return await provider.structured(instruction, data, schema)
+            except ProviderError as failure:
+                error = failure
+        raise error
+
+
+def build_provider(provider: str, model: str, fallback: str = "") -> HostedProvider | None:
     defaults = {"groq": "openai/gpt-oss-20b", "gemini": "gemini-3.5-flash-lite"}
     if provider not in defaults:
         return None
-    model = os.getenv("AI_MODEL", "").strip() or defaults[provider]
-    fallback = os.getenv("AI_FALLBACK_MODEL", "").strip()
+    model = model or defaults[provider]
     key = os.getenv(f"{provider.upper()}_API_KEY", "").strip()
     pattern = r"[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)?"
     if not key or not re.fullmatch(pattern, model) or (fallback and not re.fullmatch(pattern, fallback)):
         return None
     return HostedProvider(provider, model, key, fallback if fallback != model else "")
+
+
+def configured_provider() -> HostedProvider | ChainProvider | None:
+    primary = build_provider(os.getenv("AI_PROVIDER", "groq").strip().lower(),
+                             os.getenv("AI_MODEL", "").strip(), os.getenv("AI_FALLBACK_MODEL", "").strip())
+    backup_name = os.getenv("AI_BACKUP_PROVIDER", "").strip().lower()
+    backup = build_provider(backup_name, os.getenv("AI_BACKUP_MODEL", "").strip()) if backup_name else None
+    chain = [item for item in (primary, backup) if item]
+    if not chain:
+        return None
+    return chain[0] if len(chain) == 1 else ChainProvider(chain)

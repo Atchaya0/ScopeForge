@@ -1,0 +1,93 @@
+{
+  "status": "measured",
+  "dataset_size": 30,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "fallback_model": null,
+  "live_ai_cases": 12,
+  "live_fallback_cases": 18,
+  "simulated_outage_recovery": true,
+  "totals": {
+    "expected": 86,
+    "predicted": 21,
+    "exact_quotes": 21
+  },
+  "metrics": {
+    "strict_jaccard": {
+      "matches": 11,
+      "status_matches": 10,
+      "precision": 0.5238095238095238,
+      "recall": 0.12790697674418605,
+      "f1": 0.205607476635514,
+      "classification_accuracy": 0.9090909090909091,
+      "end_to_end_status_recall": 0.11627906976744186
+    },
+    "span_overlap": {
+      "matches": 16,
+      "status_matches": 15,
+      "precision": 0.7619047619047619,
+      "recall": 0.18604651162790697,
+      "f1": 0.29906542056074764,
+      "classification_accuracy": 0.9375,
+      "end_to_end_status_recall": 0.1744186046511628
+    }
+  },
+  "classification_confusion": {
+    "strict_jaccard": {
+      "unmatched -> confirmed": 7,
+      "confirmed -> missed": 15,
+      "confirmed -> confirmed": 7,
+      "exclusion -> exclusion": 1,
+      "unclear -> unclear": 2,
+      "unmatched -> unclear": 3,
+      "unclear -> missed": 4,
+      "exclusion -> missed": 1,
+      "exclusion -> confirmed": 1
+    },
+    "span_overlap": {
+      "confirmed -> confirmed": 12,
+      "confirmed -> missed": 10,
+      "exclusion -> exclusion": 1,
+      "unclear -> unclear": 2,
+      "unmatched -> confirmed": 2,
+      "unmatched -> unclear": 3,
+      "unclear -> missed": 4,
+      "exclusion -> missed": 1,
+      "exclusion -> confirmed": 1
+    }
+  },
+  "confirmed_for_manual_review": [
+    {
+      "id": "A04",
+      "source": "Create a web app for applicant intake. Possibly include SMS reminders.",
+      "category": "scope",
+      "claim": "web app",
+      "quote": "web app",
+      "matched_label": null
+    },
+    {
+      "id": "A04",
+      "source": "Create a web app for applicant intake. Possibly include SMS reminders.",
+      "category": "functionality",
+      "claim": "applicant intake",
+      "quote": "applicant intake",
+      "matched_label": null
+    },
+    {
+      "id": "A12",
+      "source": "Build a web store with card checkout. Ship all orders outside the site.",
+      "category": "functionality",
+      "claim": "ship all orders outside the site",
+      "quote": "Ship all orders outside the site.",
+      "matched_label": {
+        "state": "exclusion",
+        "evidence": "Ship all orders outside the site",
+        "category": "functionality"
+      }
+    }
+  ],
+  "quote_validity": 1.0,
+  "mean_latency_ms": 2591.0,
+  "median_latency_ms": 2713,
+  "p90_latency_ms": 3390
+}

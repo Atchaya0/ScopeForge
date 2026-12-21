@@ -301,3 +301,28 @@ def test_vague_quality_and_deterministic_deliverables():
     result = asyncio.run(analyse(text, FixtureProvider(items, verdicts=verdicts)))
     assert [d.claim for d in result.deliverables] == ["Club website", "Registration form"]
     assert [u.claim for u in result.unclear] == ["Accessibility"]
+
+
+def test_backup_provider_after_primary_rate_limit(monkeypatch):
+    from app.providers import ChainProvider
+    seen = []
+    def handler(request):
+        seen.append(request.url.host)
+        if "groq" in request.url.host:
+            return httpx.Response(429, json={"error": {"message": "limit"}})
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [
+            {"text": '{"project_type":"Software project","candidates":[]}'}]}}]})
+    orig = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: orig(transport=httpx.MockTransport(handler), **kw))
+    chain = ChainProvider([HostedProvider("groq", "big", "k", "small"), HostedProvider("gemini", "g", "k")])
+    value = asyncio.run(chain.structured("rules", {"source": "x"}, Extraction))
+    assert not value.candidates and seen == ["api.groq.com", "api.groq.com", "generativelanguage.googleapis.com"]
+
+
+def test_backup_provider_configuration(monkeypatch):
+    from app.providers import ChainProvider
+    monkeypatch.setenv("AI_PROVIDER", "groq"); monkeypatch.setenv("GROQ_API_KEY", "k")
+    monkeypatch.setenv("AI_BACKUP_PROVIDER", "gemini"); monkeypatch.setenv("GEMINI_API_KEY", "g")
+    assert isinstance(configured_provider(), ChainProvider)
+    monkeypatch.delenv("GEMINI_API_KEY")
+    assert isinstance(configured_provider(), HostedProvider)

@@ -1,0 +1,391 @@
+{
+  "source": "We need an Android app for dispatchers. Add maps only if our location data covers the new routes.",
+  "analysis": {
+    "project_type": "Mobile application",
+    "confirmed": [
+      {
+        "id": "c1",
+        "title": "Android app for dispatchers",
+        "claim": "Android app for dispatchers",
+        "quote": "We need an Android app for dispatchers.",
+        "start": 0,
+        "end": 39,
+        "category": "platform",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "platform",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "unclear": [
+      {
+        "id": "c2",
+        "title": "Add maps",
+        "claim": "Add maps",
+        "quote": "Add maps only if our location data covers the new routes.",
+        "start": 40,
+        "end": 97,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source presents this as optional or conditional.",
+        "deliverable": false,
+        "decision_id": "functionality",
+        "impact": "High",
+        "question": "Which of these should be included in the first release: Add maps only if our location data covers the new routes?"
+      }
+    ],
+    "missing": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "exclusions": [],
+    "deliverables": [],
+    "readiness": 14,
+    "breakdown": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "unclear",
+        "reason": "Source wording leaves this decision open.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "platform",
+        "label": "Supported platforms",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 2,
+        "points": 2,
+        "critical": false,
+        "requirement_ids": [
+          "c1"
+        ]
+      }
+    ],
+    "status": "Needs clarification",
+    "critical_blockers": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "unclear",
+        "reason": "Source wording leaves this decision open.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      }
+    ],
+    "questions": [
+      {
+        "decision_id": "scope",
+        "text": "What should be included in the first release?",
+        "priority": 16,
+        "level": "High",
+        "impacts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "reason": "Project scope is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "functionality",
+        "text": "Which of these should be included in the first release: Add maps only if our location data covers the new routes?",
+        "priority": 15,
+        "level": "High",
+        "impacts": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "reason": "Core functionality is unclear. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "deadline",
+        "text": "What is the target delivery date, and is it fixed?",
+        "priority": 13,
+        "level": "High",
+        "impacts": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "reason": "Delivery timeline is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "acceptance",
+        "text": "What should we demonstrate for you to accept the work?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "reason": "Acceptance criteria is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "budget",
+        "text": "What budget range should the first release fit within?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "reason": "Budget is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "ownership",
+        "text": "Who supplies the materials and approves the finished work?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Ownership is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "audience",
+        "text": "Who will use the first release, and what are their main needs?",
+        "priority": 8,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          0,
+          0
+        ],
+        "reason": "Target users is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      }
+    ],
+    "brief": [
+      {
+        "title": "Project title",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Project overview",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Confirmed objectives and scope",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Functional requirements",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Target users",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Technology constraints",
+        "text": "- Android app for dispatchers"
+      },
+      {
+        "title": "Timeline",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Budget",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Ownership",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Acceptance criteria",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Confirmed exclusions",
+        "text": "None verified."
+      },
+      {
+        "title": "Deliverables",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Unresolved decisions",
+        "text": "- Project scope — To be confirmed.\n- Core functionality — To be confirmed.\n- Delivery timeline — To be confirmed.\n- Ownership — To be confirmed.\n- Acceptance criteria — To be confirmed.\n- Budget — To be confirmed.\n- Target users — To be confirmed."
+      },
+      {
+        "title": "Client clarification questions",
+        "text": "1. What should be included in the first release?\n2. Which of these should be included in the first release: Add maps only if our location data covers the new routes?\n3. What is the target delivery date, and is it fixed?\n4. What should we demonstrate for you to accept the work?\n5. What budget range should the first release fit within?\n6. Who supplies the materials and approves the finished work?\n7. Who will use the first release, and what are their main needs?"
+      },
+      {
+        "title": "Original client request",
+        "text": "We need an Android app for dispatchers. Add maps only if our location data covers the new routes."
+      }
+    ],
+    "mode": "ai",
+    "warnings": []
+  },
+  "latency_ms": 2751
+}

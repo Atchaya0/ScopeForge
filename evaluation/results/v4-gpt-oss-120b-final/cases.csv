@@ -1,0 +1,31 @@
+id,mode,latency_ms,expected,predicted,warning,exact_quotes,strict_jaccard_matches,strict_jaccard_status_matches,span_overlap_matches,span_overlap_status_matches
+A01,ai,3390,3,1,,1,0,0,1,1
+A02,ai,2045,3,2,,2,2,2,2,2
+A03,ai,2751,4,2,,2,1,1,2,2
+A04,ai,3535,2,3,,3,1,1,0,0
+A05,ai,2366,2,2,,2,0,0,0,0
+A06,ai,795,0,0,,0,0,0,0,0
+A07,ai,3275,1,0,Some candidates were discarded because their evidence could not be uniquely verified.,0,0,0,0,0
+A08,ai,3303,3,3,,3,2,2,3,3
+A09,ai,2057,3,2,,2,1,1,2,2
+A10,ai,2713,3,2,,2,0,0,2,2
+A11,ai,2403,3,1,,1,1,1,1,1
+A12,ai,2459,4,3,,3,3,2,3,2
+A13,manual,2516,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A14,manual,289,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A15,manual,950,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A16,manual,233,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A17,manual,402,4,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A18,manual,254,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A19,manual,265,2,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A20,manual,407,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A21,manual,308,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A22,manual,305,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A23,manual,333,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A24,manual,399,4,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A25,manual,414,2,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A26,manual,361,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A27,manual,329,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A28,manual,241,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A29,manual,598,3,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
+A30,manual,389,4,0,The AI provider's rate limit was reached. Retry later. Manual review is active.,0,0,0,0,0
