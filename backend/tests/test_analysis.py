@@ -351,3 +351,19 @@ def test_unexpected_server_error_is_readable_through_cors(monkeypatch, caplog):
     assert "secret client text" not in caplog.text and "Build a site" not in caplog.text
     other = client.post("/analyse", json={"text": "x", "consent": True}, headers={"Origin": "https://evil.example"})
     assert "access-control-allow-origin" not in other.headers
+
+
+def test_project_preview_origins_only_when_configured(monkeypatch):
+    import app.main as main
+    monkeypatch.setenv("CORS_ORIGINS", "https://scopeforgebridge.vercel.app")
+    def allowed(origin):
+        reply = TestClient(main.create_app()).options("/analyse", headers={
+            "Origin": origin, "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type"})
+        return reply.headers.get("access-control-allow-origin") == origin
+    preview = "https://scopeforgebridge-k3j2h1-atchaya0s-projects.vercel.app"
+    assert allowed("https://scopeforgebridge.vercel.app") and not allowed(preview)
+    monkeypatch.setenv("CORS_ORIGIN_REGEX", r"^https://scopeforgebridge(-[a-z0-9-]+)?\.vercel\.app$")
+    assert allowed(preview) and not allowed("https://evil.vercel.app")
+    assert not allowed("https://scopeforgebridge.vercel.app.evil.com")
+    monkeypatch.setenv("CORS_ORIGIN_REGEX", "^https://.*$")
+    assert not allowed("https://evil.example")

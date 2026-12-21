@@ -21,6 +21,7 @@ For a backend container, build with `docker build -t briefready-api ./backend` a
 | `AI_FALLBACK_MODEL` | `openai/gpt-oss-20b` (used when the primary model is rate-limited) |
 | `AI_BACKUP_PROVIDER` / `AI_BACKUP_MODEL` | optional: `gemini` / `gemini-3.5-flash-lite` (needs `GEMINI_API_KEY`) |
 | `CORS_ORIGINS` | `https://scopeforgebridge.vercel.app` (exact origin; never `*`) |
+| `CORS_ORIGIN_REGEX` | `^https://scopeforgebridge(-[a-z0-9-]+)?\.vercel\.app$` (this project's Vercel deployment URLs only; open patterns are refused) |
 | `VITE_API_URL` (Vercel) | `https://briefready-api-plxu.onrender.com` |
 
 `GET /health` reports the provider and the deployed commit (`version`, from Render's `RENDER_GIT_COMMIT`).
@@ -73,3 +74,11 @@ failures explain themselves" (desktop and mobile).
 - Frontend: Vercel did not redeploy automatically after the push and still served the previous bundle. Redeploy it
   from the Vercel dashboard (Deployments → Redeploy, or connect the Git repository), then rerun the deployed smoke
   test.
+
+**Follow-up (02:05 IST):** the failure was reported again after a Vercel "Redeploy". The build log shows bundle
+`index-zkYzTEjl.js`, the previous commit's bundle, because Redeploy rebuilds the same commit. A fresh, signed-out
+Chrome on `https://scopeforgebridge.vercel.app` again returned `POST /analyse 200` with "AI-assisted analysis".
+The CORS preflight passes only for the exact production origin and returns 400 for any other Vercel deployment URL,
+which the previous frontend reported as "Could not reach BriefReady". The optional `CORS_ORIGIN_REGEX` admits only
+this project's own Vercel deployment URLs. Deploy the latest commit by connecting Git or creating a deployment
+from `main`; "Redeploy" alone is not enough.

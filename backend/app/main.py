@@ -68,7 +68,12 @@ def create_app(rate_limit: int = 10) -> FastAPI:
     slots = asyncio.Semaphore(6)
     api.add_middleware(RequestGuard, limit=rate_limit)
     origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+    # Optional: this project's own Vercel deployment URLs, e.g. ^https://scopeforgebridge(-[a-z0-9-]+)?\.vercel\.app$
+    pattern = os.getenv("CORS_ORIGIN_REGEX", "").strip()
+    if pattern and not (pattern.startswith("^https://") and pattern.endswith("$") and ".*" not in pattern):
+        pattern = ""  # refuse open-ended patterns
     api.add_middleware(CORSMiddleware, allow_origins=[o.strip().rstrip("/") for o in origins if o.strip() not in ("", "*")],
+                       allow_origin_regex=pattern or None,
                        allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
     @api.exception_handler(RequestValidationError)
