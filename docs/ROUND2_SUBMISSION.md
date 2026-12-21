@@ -17,11 +17,11 @@
 
 Browser → FastAPI → structured extraction → server-derived evidence spans → semantic review → Python decision rules and composer → browser.
 
-See the [test report](TEST_REPORT.md) for actual local results and the [evaluation report](EVALUATION_REPORT.md) for methodology. Live model evaluation is blocked at 0/30 pending credentials. The Round 1 quality targets remain unmeasured.
+See the [test report](TEST_REPORT.md) for actual local results and the [evaluation report](EVALUATION_REPORT.md) for methodology. Groq GPT-OSS 120B completed 30/30 cases in v3. Strict precision was 66.7%, recall 51.2%, F1 57.9% and exact quote validity 66/66. Median latency was 2.822 seconds. The subsequent v4 run completed 12/30 in AI mode. Prompts and rules were tuned on this dataset.
 
-![Actual request workspace](screenshots/workspace.png)
+![Actual request workspace](screenshots/deployed-entry.png)
 
-![Actual manual review](screenshots/manual-review.png)
+![Deployed evidence review](screenshots/deployed-evidence.png)
 
 ## Changes and limitations
 
@@ -33,6 +33,6 @@ Interactive client clarification would preserve decision provenance. Scope chang
 
 ## Links
 
-- Public application — pending verified deployment.
-- Public source repository — pending publication.
-- Live model evaluation and consented user trials — pending.
+- https://scopeforgebridge.vercel.app
+- https://github.com/Atchaya0/ScopeForge
+- User trials are pending. ChatGPT and Codex assisted with planning, implementation, testing and documentation.

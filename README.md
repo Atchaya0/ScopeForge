@@ -1,10 +1,12 @@
 # BriefReady
 
+[Open BriefReady](https://scopeforgebridge.vercel.app) · [Submission PDF](output/pdf/BriefReady_ScopeForge_Round2.pdf) · [Evaluation](docs/EVALUATION_REPORT.md)
+
 **Clarity before commitment.** Built by Atchaya, ScopeForge, for CodeWarriors India 2026 Round 2.
 
 Freelancers, developers and small agencies receive project requests with vague features, missing decisions and unstated assumptions. BriefReady turns one English-language software request into an evidence-linked review, a confirmed deliverables checklist and an editable project brief. It also provides ranked clarification questions for the client.
 
-![BriefReady request workspace](docs/screenshots/workspace.png)
+![BriefReady request workspace](docs/screenshots/deployed-entry.png)
 
 ## Run locally on Windows
 
@@ -78,7 +80,7 @@ $env:Path = (Resolve-Path .\.venv\Scripts).Path + ";" + $env:Path
 npm.cmd --prefix frontend test
 ```
 
-See the [test report](docs/TEST_REPORT.md), [evaluation methodology](docs/EVALUATION_REPORT.md) and [actual evaluation output](evaluation/results/SUMMARY.md). Live evaluation has zero completed cases because a provider key is unavailable. The 30-case dataset was annotated independently of provider output.
+See the [test report](docs/TEST_REPORT.md), [evaluation methodology](docs/EVALUATION_REPORT.md) and [actual evaluation output](evaluation/results/v3-gpt-oss-120b/SUMMARY.md). Groq GPT-OSS 120B completed 30/30 cases in v3. Strict precision was 66.7%, recall 51.2%, F1 57.9% and exact quote validity 66/66. Median latency was 2.822 seconds. The subsequent v4 run completed 12/30 in AI mode. Prompts and rules were tuned on this dataset. The 30-case dataset was annotated independently of provider output.
 
 ## Privacy and limitations
 
@@ -86,6 +88,6 @@ The application uses in-memory state and disables backend access logs in its sta
 
 Groq documents default non-retention of inference inputs/outputs with exceptions for reliability, abuse investigations and features that require retention. It retains usage metadata. Google's treatment differs for paid and unpaid Gemini services. Unpaid services may use inputs and outputs for product improvement, with human review subject to terms and regional provisions. Paid services state that prompts and responses are excluded from product improvement but may be logged for limited abuse and legal purposes. [Groq data controls](https://console.groq.com/docs/your-data) · [Gemini API terms](https://ai.google.dev/gemini-api/terms)
 
-Semantic verification is probabilistic and repeated evidence is conservatively discarded unless the model supplies a unique quotation. Decision applicability and risk are heuristics. Rate limits are per process. Provider quotas, retention and response latency depend on account and plan. Public release and live verification are pending credentials.
+Semantic verification is probabilistic and repeated evidence is conservatively discarded unless the model supplies a unique quotation. Decision applicability and risk are heuristics. Rate limits are per process. Provider quotas, retention and response latency depend on account and plan. The public workflow passed a signed-out Chrome check. Free hosting can delay the first request.
 
 See [deployment](docs/DEPLOYMENT.md), [features](docs/FEATURES.md), [Round 2 submission](docs/ROUND2_SUBMISSION.md) and the [Round 3 roadmap](docs/ROUND3_ROADMAP.md).

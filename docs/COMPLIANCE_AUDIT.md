@@ -4,21 +4,21 @@ The baseline is the supplied 15-page Round 1 proposal and the organizer selectio
 
 [Official event page](https://wecodecoders.in/events/codewarriors-india)
 
-| Requirement | Implementation and evidence | Remaining verification |
+| Requirement | Implementation and evidence | Evidence or outstanding work |
 | --- | --- | --- |
-| Main workflow from request to editable brief | React workspace, FastAPI analysis and deterministic composer | Public deployment smoke test |
-| Confirmed, unclear and missing decisions | Evidence review and Python applicability rules | Final live evaluation and adjudication |
-| Quote original request | Server-derived spans and interactive highlighting | Public browser verification |
-| Confirmed-only checklist | Positive verified scope/functionality records, checkboxes and progress | Final live evaluation |
-| Client questions | Weighted impact ranking, decision links and manual reorder | Public browser verification |
-| Edit and copy | Per-section editing, provenance labels, restore, copy and reset | Expanded browser tests |
-| Three differentiators | Evidence Lock, explainable readiness and ranked questions | Quantitative performance disclosure |
-| Core product accessible without assistance | No app authentication, clear consent and fallback | Actual public URL and signed-out test |
-| Working project link | Render and Vercel configuration | Account authorization and deployment |
-| Public repository link | Dedicated local ScopeForge repository, ignored secrets | Account authorization and publication |
-| Updated PDF | Existing four-page PDF and generator | Final results and deployed screenshots |
-| Completed features and technical implementation | FEATURES.md and ARCHITECTURE.md | Final status reconciliation |
-| Changes from Round 1 | ROUND1_CHANGES.md | Add live-evaluation fixes |
+| Main workflow from request to editable brief | React workspace, FastAPI analysis and deterministic composer | Live Chrome passed |
+| Confirmed, unclear and missing decisions | Evidence review and Python applicability rules | V3 complete, v4 partial |
+| Quote original request | Server-derived spans and interactive highlighting | Deployed evidence screenshot |
+| Confirmed-only checklist | Positive verified scope/functionality records, checkboxes and progress | Two dashboard deliverables verified |
+| Client questions | Weighted impact ranking, decision links and manual reorder | Deployed questions screenshot |
+| Edit and copy | Per-section editing, provenance labels, restore, copy and reset | Eight local browser tests passed |
+| Three differentiators | Evidence Lock, explainable readiness and ranked questions | See EVALUATION_REPORT.md |
+| Core product accessible without assistance | No app authentication, clear consent and fallback | Signed-out Chrome passed |
+| Working project link | Render and Vercel configuration | Production URL returned 200, older build |
+| Public repository link | Dedicated local ScopeForge repository, ignored secrets | Public HTTP 200 |
+| Updated PDF | Existing four-page PDF and generator | Updated with production evidence |
+| Completed features and technical implementation | FEATURES.md and ARCHITECTURE.md | Recorded |
+| Changes from Round 1 | ROUND1_CHANGES.md | Recorded |
 | Three substantive Round 3 additions | Client clarifications, scope change detection, acceptance traceability | Proposed future work |
 | User trials | Protocol and feedback fields prepared | 3–5 consenting participants |
 
@@ -35,6 +35,6 @@ The public event rules require disclosure of significant AI assistance. The subm
 - Rate limiting is per process. A public deployment must retain a single process or use a shared limiter if scaled.
 - The free Render backend can sleep. Test the first request after idle before claiming public usability.
 
-## Publication gates
+## Verdict
 
-Publish the full initial and final results, disclose tuning on these 30 cases, and reserve a fresh independent dataset for future generalization claims. Record actual public URLs only after signed-out verification. Keep pending checklist entries open until their evidence exists.
+Core product accessible. Publication of the latest frontend and final PDF link verification remain release checks. The complete benchmark missed precision and recall targets. See TEST_REPORT.md and EVALUATION_REPORT.md.

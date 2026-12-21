@@ -3,7 +3,7 @@
 | Feature | Delivery |
 | --- | --- |
 | Request input, examples, consent, reset | Responsive browser workflow with API validation |
-| Gemini and Groq | Structured HTTP adapters with schema validation and retries. Live provider confirmation pending |
+| Gemini and Groq | Structured HTTP adapters with schema validation and retries. Both providers returned live structured results |
 | Evidence Lock | Exact unique quotations, server-derived offsets, independent semantic pass and conservative Python rules |
 | Requirement review | Confirmed, unclear, missing and exclusions with interactive source highlighting |
 | Explainable readiness | Weighted field breakdown and critical blocker override |
