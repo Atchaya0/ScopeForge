@@ -326,3 +326,12 @@ def test_backup_provider_configuration(monkeypatch):
     assert isinstance(configured_provider(), ChainProvider)
     monkeypatch.delenv("GEMINI_API_KEY")
     assert isinstance(configured_provider(), HostedProvider)
+
+
+def test_work_outside_the_product_is_never_a_deliverable():
+    text = "Build a web store with card checkout. Ship all orders outside the site."
+    items = [candidate("Web store", "web store", "scope"),
+             candidate("Ship orders", "Ship all orders outside the site", "functionality", "b")]
+    result = asyncio.run(analyse(text, FixtureProvider(items)))
+    assert [d.claim for d in result.deliverables] == ["Web store"]
+    assert "Ship orders" not in [c.claim for c in result.confirmed]

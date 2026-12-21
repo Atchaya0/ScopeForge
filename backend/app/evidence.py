@@ -47,7 +47,8 @@ OPTIONAL = re.compile(r"\b(maybe|optional(?:ly)?|possibly|perhaps|nice.to.have|i
 # A sentence that opens with a condition or hedge makes every claim inside it conditional.
 SENTENCE_CONDITION = re.compile(r"\s*(?:if|unless|maybe|perhaps|possibly|optionally|depending on|"
                                 r"in case|should (?:we|they|the)\b|assuming)\b", re.I)
-NEGATED = re.compile(r"\b(no|without|exclude|omit|don't|do not|not required|out of scope)\b", re.I)
+NEGATED = re.compile(r"\b(no|without|exclude|omit|don't|do not|not required|out of scope|"
+                     r"outside (?:the|our|this) (?:site|app|application|system|platform|product|tool))\b", re.I)
 INJECTION = re.compile(r"\b(?:ignore|override|disregard)\b[^.!?\n]{0,70}\b(?:instruction|prompt|rules?|previous)\w*|\bmark\b[^.!?\n]{0,80}\bas confirmed\b", re.I)
 VAGUE = re.compile(r"\b(modern|quickly|somehow|user.friendly|fast|secure|simple|scalable|asap|soon|"
                    r"slick|sleek|clean|nice|beautiful|intuitive|robust|cheap|affordable|something|good|great|better|"
