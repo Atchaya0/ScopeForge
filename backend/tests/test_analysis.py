@@ -335,3 +335,19 @@ def test_work_outside_the_product_is_never_a_deliverable():
     result = asyncio.run(analyse(text, FixtureProvider(items)))
     assert [d.claim for d in result.deliverables] == ["Web store"]
     assert "Ship orders" not in [c.claim for c in result.confirmed]
+
+
+def test_unexpected_server_error_is_readable_through_cors(monkeypatch, caplog):
+    import app.main as main
+    monkeypatch.setenv("CORS_ORIGINS", "https://briefready.example/")
+    async def broken(text, provider):
+        raise RuntimeError("secret client text must not be logged")
+    monkeypatch.setattr(main, "analyse", broken)
+    client = TestClient(main.create_app(), raise_server_exceptions=False)
+    reply = client.post("/analyse", json={"text": "Build a site.", "consent": True},
+                        headers={"Origin": "https://briefready.example"})
+    assert reply.status_code == 500 and reply.json()["kind"] == "server"
+    assert reply.headers["access-control-allow-origin"] == "https://briefready.example"
+    assert "secret client text" not in caplog.text and "Build a site" not in caplog.text
+    other = client.post("/analyse", json={"text": "x", "consent": True}, headers={"Origin": "https://evil.example"})
+    assert "access-control-allow-origin" not in other.headers

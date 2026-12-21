@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import os
 from collections import deque
 from time import monotonic
@@ -11,6 +12,8 @@ from fastapi.responses import JSONResponse
 from .providers import configured_provider
 from .schemas import AnalyseRequest, Analysis
 from .service import analyse
+
+log = logging.getLogger("briefready")
 
 
 class RequestGuard:
@@ -82,7 +85,12 @@ def create_app(rate_limit: int = 10) -> FastAPI:
         if slots.locked():
             return JSONResponse({"detail": "The analysis queue is full. Please retry shortly."}, 503)
         async with slots:
-            result = await analyse(request.text, provider)
+            try:
+                result = await analyse(request.text, provider)
+            except Exception as error:  # Keep the error inside CORS so the browser can read it.
+                log.error("analyse failed: %s", type(error).__name__)  # never log request text
+                return JSONResponse({"detail": "BriefReady hit an unexpected server error. Please retry.",
+                                     "kind": "server"}, 500, headers={"Cache-Control": "no-store"})
         return JSONResponse(result.model_dump(), headers={"Cache-Control": "no-store"})
 
     return api

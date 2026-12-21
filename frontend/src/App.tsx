@@ -25,6 +25,7 @@ export function App() {
   const [output, setOutput] = useState('Project brief');
   const [feedback, setFeedback] = useState('');
   const [guide, setGuide] = useState<'How it works'|'Privacy'>();
+  const [retrying, setRetrying] = useState(false);
   const [service, setService] = useState<'starting'|'ready'|'offline'>('starting');
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
@@ -61,7 +62,7 @@ export function App() {
     setBusy(true);
     setError('');
     try {
-      const response = await analyse(request);
+      const response = await analyse(request, () => setRetrying(true));
       setSource(request);
       setDraft(response.brief);
       setQuestions(response.questions);
@@ -71,10 +72,10 @@ export function App() {
       setOutput('Project brief');
       setResult(response);
     } catch (failure) {
-      setError(failure instanceof TypeError ? 'Could not reach BriefReady. Check your connection and retry.' :
-        failure instanceof Error && failure.name !== 'TimeoutError' ? failure.message : 'Analysis timed out. Please retry.');
+      setError(failure instanceof Error ? failure.message : 'The analysis did not complete. Please retry.');
     } finally {
       setBusy(false);
+      setRetrying(false);
     }
   }
 
@@ -163,7 +164,7 @@ export function App() {
           <div className="counter" id="counter" aria-live="polite">{length.toLocaleString()} / 6,000 characters</div>
           <div className="privacy"><ShieldCheck size={19}/><div><strong>Review before sharing</strong><p>Remove confidential information and personal data. AI analysis sends the request to the configured provider, whose retention policies apply.</p></div></div>
           <label className="consent"><input type="checkbox" checked={consent} disabled={busy} onChange={e => setConsent(e.target.checked)}/> I agree to send this request to the configured AI provider for analysis.</label>
-          <div className="actions"><button className="button primary" disabled={!request.trim() || !consent || length > 6000 || busy}>{busy ? <><LoaderCircle className="spin" size={18}/> Analysing request…</> : <>Analyse request <ArrowRight size={18}/></>}</button></div>
+          <div className="actions"><button className="button primary" disabled={!request.trim() || !consent || length > 6000 || busy}>{busy ? <><LoaderCircle className="spin" size={18}/> {retrying ? 'Reconnecting and retrying…' : 'Analysing request…'}</> : <>Analyse request <ArrowRight size={18}/></>}</button></div>
           {service !== 'ready' && <p className="muted service-note" role="status">{service === 'starting' ? <><LoaderCircle className="spin" size={14}/> Connecting to the analysis service. Free hosting can take up to a minute to wake.</> : 'The analysis service did not respond. You can still try; if AI is unavailable, BriefReady switches to manual review.'}</p>}
           {error && <p className="error" role="alert">{error} <button type="button" className="link" onClick={() => submit()}>Retry</button></p>}
         </form>
