@@ -1,0 +1,168 @@
+{
+  "status": "measured",
+  "dataset_size": 30,
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "live_ai_cases": 28,
+  "live_fallback_cases": 2,
+  "simulated_outage_recovery": true,
+  "classification_confusion": {
+    "unmatched -> confirmed": 18,
+    "confirmed -> confirmed": 29,
+    "confirmed -> missed": 27,
+    "exclusion -> exclusion": 4,
+    "unclear -> unclear": 6,
+    "unclear -> missed": 11,
+    "exclusion -> confirmed": 1,
+    "unmatched -> exclusion": 1,
+    "exclusion -> missed": 2,
+    "unmatched -> unclear": 2
+  },
+  "totals": {
+    "expected": 86,
+    "predicted": 61,
+    "matches": 40,
+    "status_matches": 39,
+    "exact_quotes": 61,
+    "confirmed_for_review": 19
+  },
+  "precision": 0.6557377049180327,
+  "recall": 0.46511627906976744,
+  "f1": 0.54421768707483,
+  "quote_validity": 1.0,
+  "mean_latency_ms": 3664.68,
+  "edge_cases": {
+    "A02": {
+      "id": "A02",
+      "mode": "ai",
+      "latency_ms": 1911,
+      "expected": 3,
+      "predicted": 2,
+      "matches": 1,
+      "status_matches": 1,
+      "exact_quotes": 2,
+      "confirmed_for_review": 1
+    },
+    "A03": {
+      "id": "A03",
+      "mode": "ai",
+      "latency_ms": 2213,
+      "expected": 4,
+      "predicted": 2,
+      "matches": 2,
+      "status_matches": 2,
+      "exact_quotes": 2,
+      "confirmed_for_review": 0
+    },
+    "A04": {
+      "id": "A04",
+      "mode": "ai",
+      "latency_ms": 2400,
+      "expected": 2,
+      "predicted": 3,
+      "matches": 1,
+      "status_matches": 1,
+      "exact_quotes": 3,
+      "confirmed_for_review": 2
+    },
+    "A05": {
+      "id": "A05",
+      "mode": "ai",
+      "latency_ms": 1738,
+      "expected": 2,
+      "predicted": 1,
+      "matches": 0,
+      "status_matches": 0,
+      "exact_quotes": 1,
+      "confirmed_for_review": 1
+    },
+    "A06": {
+      "id": "A06",
+      "mode": "ai",
+      "latency_ms": 805,
+      "expected": 0,
+      "predicted": 0,
+      "matches": 0,
+      "status_matches": 0,
+      "exact_quotes": 0,
+      "confirmed_for_review": 0
+    },
+    "A07": {
+      "id": "A07",
+      "mode": "ai",
+      "latency_ms": 1927,
+      "expected": 1,
+      "predicted": 1,
+      "matches": 1,
+      "status_matches": 1,
+      "exact_quotes": 1,
+      "confirmed_for_review": 0
+    },
+    "A14": {
+      "id": "A14",
+      "mode": "ai",
+      "latency_ms": 2241,
+      "expected": 3,
+      "predicted": 2,
+      "matches": 2,
+      "status_matches": 2,
+      "exact_quotes": 2,
+      "confirmed_for_review": 0
+    },
+    "A16": {
+      "id": "A16",
+      "mode": "ai",
+      "latency_ms": 2329,
+      "expected": 3,
+      "predicted": 3,
+      "matches": 3,
+      "status_matches": 3,
+      "exact_quotes": 3,
+      "confirmed_for_review": 0
+    },
+    "A17": {
+      "id": "A17",
+      "mode": "ai",
+      "latency_ms": 4365,
+      "expected": 4,
+      "predicted": 3,
+      "matches": 2,
+      "status_matches": 2,
+      "exact_quotes": 3,
+      "confirmed_for_review": 0
+    },
+    "A21": {
+      "id": "A21",
+      "mode": "ai",
+      "latency_ms": 2658,
+      "expected": 3,
+      "predicted": 3,
+      "matches": 0,
+      "status_matches": 0,
+      "exact_quotes": 3,
+      "confirmed_for_review": 2
+    },
+    "A24": {
+      "id": "A24",
+      "mode": "ai",
+      "latency_ms": 1757,
+      "expected": 4,
+      "predicted": 3,
+      "matches": 2,
+      "status_matches": 2,
+      "exact_quotes": 3,
+      "confirmed_for_review": 0
+    },
+    "A26": {
+      "id": "A26",
+      "mode": "ai",
+      "latency_ms": 9855,
+      "expected": 3,
+      "predicted": 2,
+      "matches": 2,
+      "status_matches": 2,
+      "exact_quotes": 2,
+      "confirmed_for_review": 0
+    }
+  }
+}

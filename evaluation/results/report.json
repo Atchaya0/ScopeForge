@@ -1,0 +1,19 @@
+{
+  "status": "blocked",
+  "dataset_size": 30,
+  "provider": null,
+  "model": null,
+  "live_ai_cases": 0,
+  "live_fallback_cases": 0,
+  "simulated_outage_recovery": true,
+  "classification_confusion": {},
+  "totals": {
+    "expected": 0,
+    "predicted": 0,
+    "matches": 0,
+    "status_matches": 0,
+    "exact_quotes": 0,
+    "confirmed_for_review": 0
+  },
+  "reason": "No configured provider credentials."
+}

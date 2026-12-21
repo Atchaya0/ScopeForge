@@ -1,0 +1,77 @@
+{
+  "status": "measured",
+  "dataset_size": 30,
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "live_ai_cases": 5,
+  "live_fallback_cases": 25,
+  "simulated_outage_recovery": true,
+  "classification_confusion": {
+    "unmatched -> confirmed": 3,
+    "unmatched -> exclusion": 1,
+    "confirmed -> missed": 8,
+    "exclusion -> exclusion": 1,
+    "unmatched -> unclear": 2,
+    "unclear -> unclear": 2,
+    "unclear -> missed": 1
+  },
+  "totals": {
+    "expected": 86,
+    "predicted": 9,
+    "matches": 3,
+    "status_matches": 3,
+    "exact_quotes": 9,
+    "confirmed_for_review": 3
+  },
+  "precision": 0.3333333333333333,
+  "recall": 0.03488372093023256,
+  "f1": 0.06315789473684211,
+  "quote_validity": 1.0,
+  "mean_latency_ms": 3868.8,
+  "edge_cases": {
+    "A02": {
+      "id": "A02",
+      "mode": "ai",
+      "latency_ms": 4326,
+      "expected": 3,
+      "predicted": 3,
+      "matches": 1,
+      "status_matches": 1,
+      "exact_quotes": 3,
+      "confirmed_for_review": 2
+    },
+    "A03": {
+      "id": "A03",
+      "mode": "ai",
+      "latency_ms": 4325,
+      "expected": 4,
+      "predicted": 2,
+      "matches": 1,
+      "status_matches": 1,
+      "exact_quotes": 2,
+      "confirmed_for_review": 0
+    },
+    "A05": {
+      "id": "A05",
+      "mode": "ai",
+      "latency_ms": 5019,
+      "expected": 2,
+      "predicted": 2,
+      "matches": 1,
+      "status_matches": 1,
+      "exact_quotes": 2,
+      "confirmed_for_review": 0
+    },
+    "A06": {
+      "id": "A06",
+      "mode": "ai",
+      "latency_ms": 1375,
+      "expected": 0,
+      "predicted": 0,
+      "matches": 0,
+      "status_matches": 0,
+      "exact_quotes": 0,
+      "confirmed_for_review": 0
+    }
+  }
+}

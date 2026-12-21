@@ -1,0 +1,22 @@
+{
+  "run": "initial-live",
+  "ai_cases": 5,
+  "expected": 86,
+  "predicted": 9,
+  "exact": 9,
+  "ai": 5,
+  "metrics": {
+    "strict_jaccard": {
+      "precision": 0.3333333333333333,
+      "recall": 0.03488372093023256,
+      "f1": 0.06315789473684211,
+      "classification_accuracy": 1.0
+    },
+    "span_overlap": {
+      "precision": 0.7777777777777778,
+      "recall": 0.08139534883720931,
+      "f1": 0.14736842105263157,
+      "classification_accuracy": 1.0
+    }
+  }
+}
