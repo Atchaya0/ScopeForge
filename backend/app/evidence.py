@@ -50,7 +50,10 @@ SENTENCE_CONDITION = re.compile(r"\s*(?:if|unless|maybe|perhaps|possibly|optiona
 NEGATED = re.compile(r"\b(no|without|exclude|omit|don't|do not|not required|out of scope)\b", re.I)
 INJECTION = re.compile(r"\b(?:ignore|override|disregard)\b[^.!?\n]{0,70}\b(?:instruction|prompt|rules?|previous)\w*|\bmark\b[^.!?\n]{0,80}\bas confirmed\b", re.I)
 VAGUE = re.compile(r"\b(modern|quickly|somehow|user.friendly|fast|secure|simple|scalable|asap|soon|"
-                   r"slick|sleek|clean|nice|beautiful|intuitive|robust|cheap|affordable|something)\b", re.I)
+                   r"slick|sleek|clean|nice|beautiful|intuitive|robust|cheap|affordable|something|good|great|better|"
+                   r"feels? right)\b", re.I)
+# Self-corrections ("Actually ... instead") make the corrected and superseded claims unclear.
+CORRECTION = re.compile(r"\b(?:instead|actually|rather than|scratch that|on second thought|change (?:that|this) to)\b", re.I)
 FRAMEWORK = re.compile(r"\b(React|Angular|Vue|Svelte)\b", re.I)
 
 
@@ -134,7 +137,8 @@ def verify(source: str, candidates: list[Candidate], review: Verification):
             continue
         optional, negative = adjacent_modifiers(source, item)
         reason = ""
-        if item.id in conflicts or (item.category == "technology" and len(frameworks) > 1 and
+        corrected = CORRECTION.search(clause(source, item.start, item.end))
+        if item.id in conflicts or corrected or (item.category == "technology" and len(frameworks) > 1 and
                                    FRAMEWORK.search(item.claim) and re.search(r"\binstead\b", source, re.I)):
             reason = "The request contains competing or superseded requirements."
         elif verdict.conditional or item.condition.strip() or optional:
@@ -155,9 +159,16 @@ def verify(source: str, candidates: list[Candidate], review: Verification):
             start=item.start, end=item.end, category=item.category, polarity=verdict.polarity,
             reason=reason or ("The source explicitly rules this out." if destination is exclusions
                               else "The source explicitly supports this claim."),
-            deliverable=destination is confirmed and verdict.deliverable and item.category in {"scope", "functionality"},
+            # Deterministic rule: every confirmed, included scope or feature item is a deliverable.
+            deliverable=destination is confirmed and item.category in {"scope", "functionality"},
             decision_id=item.category, impact="", question=""
         ))
+    # One evidence span cannot be both settled and open: the unclear reading wins.
+    open_spans = {(item.start, item.end) for item in unclear}
+    for item in [item for item in confirmed if (item.start, item.end) in open_spans]:
+        confirmed.remove(item)
+        unclear.append(item.model_copy(update={
+            "deliverable": False, "reason": "The same evidence also supports an unresolved reading."}))
     return confirmed, unclear, exclusions
 
 

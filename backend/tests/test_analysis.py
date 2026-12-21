@@ -275,3 +275,29 @@ def test_rate_limit_without_fallback_is_public_safe(monkeypatch):
     mock_groq(monkeypatch, [(429, {"error": {"message": "limit"}})])
     with pytest.raises(ProviderError, match="rate limit"):
         asyncio.run(HostedProvider("groq", "big", "k").structured("rules", {"source": "x"}, Extraction))
+
+
+def test_self_correction_is_never_confirmed_or_delivered():
+    text = "The API must return JSON. Actually it must return XML instead."
+    items = [candidate("Return XML", "Actually it must return XML instead.", "functionality")]
+    result = asyncio.run(analyse(text, FixtureProvider(items)))
+    assert not result.confirmed and not result.deliverables and len(result.unclear) == 1
+
+
+def test_shared_span_cannot_be_both_confirmed_and_unclear():
+    text = "Build a site with chat if possible."
+    items = [candidate("Site", "Build a site with chat if possible", "scope"),
+             candidate("Chat", "Build a site with chat if possible", "functionality", "b")]
+    result = asyncio.run(analyse(text, FixtureProvider(items)))
+    assert not result.confirmed and not result.deliverables
+
+
+def test_vague_quality_and_deterministic_deliverables():
+    text = "A student club website with a registration form and accessibility that feels good."
+    items = [candidate("Club website", "A student club website", "scope"),
+             candidate("Registration form", "registration form", "functionality", "b"),
+             candidate("Accessibility", "accessibility that feels good", "quality", "c")]
+    verdicts = [audit(item, deliverable=False) for item in items]
+    result = asyncio.run(analyse(text, FixtureProvider(items, verdicts=verdicts)))
+    assert [d.claim for d in result.deliverables] == ["Club website", "Registration form"]
+    assert [u.claim for u in result.unclear] == ["Accessibility"]

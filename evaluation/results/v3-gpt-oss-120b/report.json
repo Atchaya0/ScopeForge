@@ -1,0 +1,152 @@
+{
+  "status": "measured",
+  "dataset_size": 30,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "fallback_model": null,
+  "live_ai_cases": 30,
+  "live_fallback_cases": 0,
+  "simulated_outage_recovery": true,
+  "totals": {
+    "expected": 86,
+    "predicted": 66,
+    "exact_quotes": 66
+  },
+  "metrics": {
+    "strict_jaccard": {
+      "matches": 44,
+      "status_matches": 43,
+      "precision": 0.6666666666666666,
+      "recall": 0.5116279069767442,
+      "f1": 0.5789473684210527,
+      "classification_accuracy": 0.9772727272727273,
+      "end_to_end_status_recall": 0.5
+    },
+    "span_overlap": {
+      "matches": 54,
+      "status_matches": 52,
+      "precision": 0.8181818181818182,
+      "recall": 0.627906976744186,
+      "f1": 0.7105263157894737,
+      "classification_accuracy": 0.9629629629629629,
+      "end_to_end_status_recall": 0.6046511627906976
+    }
+  },
+  "classification_confusion": {
+    "strict_jaccard": {
+      "unmatched -> confirmed": 16,
+      "confirmed -> confirmed": 31,
+      "confirmed -> missed": 28,
+      "exclusion -> exclusion": 5,
+      "unclear -> unclear": 7,
+      "unmatched -> unclear": 4,
+      "unclear -> missed": 11,
+      "exclusion -> missed": 3,
+      "unmatched -> exclusion": 2,
+      "unclear -> confirmed": 1
+    },
+    "span_overlap": {
+      "confirmed -> confirmed": 38,
+      "confirmed -> missed": 20,
+      "exclusion -> exclusion": 5,
+      "unclear -> unclear": 9,
+      "unmatched -> confirmed": 9,
+      "unmatched -> unclear": 1,
+      "unclear -> missed": 9,
+      "exclusion -> missed": 3,
+      "unmatched -> exclusion": 2,
+      "confirmed -> unclear": 1,
+      "unclear -> confirmed": 1
+    }
+  },
+  "confirmed_for_manual_review": [
+    {
+      "id": "A05",
+      "source": "The API must return JSON. Actually it must return XML instead.",
+      "category": "functionality",
+      "claim": "return XML",
+      "quote": "Actually it must return XML instead.",
+      "matched_label": null
+    },
+    {
+      "id": "A09",
+      "source": "Give our inventory clerks a browser-based tool. A scan of the barcode should decrement stock by one.",
+      "category": "functionality",
+      "claim": "browser-based tool",
+      "quote": "browser-based tool",
+      "matched_label": null
+    },
+    {
+      "id": "A12",
+      "source": "Build a web store with card checkout. Ship all orders outside the site.",
+      "category": "functionality",
+      "claim": "web store",
+      "quote": "web store",
+      "matched_label": null
+    },
+    {
+      "id": "A13",
+      "source": "Create an AI-powered search app for employees. Index only our public handbook.",
+      "category": "functionality",
+      "claim": "Index only our public handbook",
+      "quote": "Index only our public handbook.",
+      "matched_label": null
+    },
+    {
+      "id": "A17",
+      "source": "Need a React site for our photography business. No payments. No accounts.",
+      "category": "scope",
+      "claim": "React site",
+      "quote": "React site",
+      "matched_label": null
+    },
+    {
+      "id": "A19",
+      "source": "Deliver a support triage dashboard. We accept it when an agent can assign a ticket to another agent.",
+      "category": "functionality",
+      "claim": "agent can assign a ticket to another agent",
+      "quote": "an agent can assign a ticket to another agent",
+      "matched_label": null
+    },
+    {
+      "id": "A20",
+      "source": "Set up an API proxy. Route approved requests to our existing catalogue service.",
+      "category": "functionality",
+      "claim": "Set up an API proxy",
+      "quote": "Set up an API proxy.",
+      "matched_label": null
+    },
+    {
+      "id": "A24",
+      "source": "A student club website with a registration form, no newsletter, and accessibility that feels good.",
+      "category": "quality",
+      "claim": "accessibility that feels good",
+      "quote": "accessibility that feels good",
+      "matched_label": {
+        "state": "unclear",
+        "evidence": "accessibility that feels good",
+        "category": "quality"
+      }
+    },
+    {
+      "id": "A25",
+      "source": "Build a date picker demo. It must refuse dates earlier than today.",
+      "category": "functionality",
+      "claim": "date picker demo",
+      "quote": "Build a date picker demo.",
+      "matched_label": null
+    },
+    {
+      "id": "A29",
+      "source": "Set up a website for classes. It should list available sessions. We may want private lessons later.",
+      "category": "scope",
+      "claim": "website",
+      "quote": "website",
+      "matched_label": null
+    }
+  ],
+  "quote_validity": 1.0,
+  "mean_latency_ms": 2714.3,
+  "median_latency_ms": 2822,
+  "p90_latency_ms": 3460
+}
