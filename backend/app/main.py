@@ -78,7 +78,8 @@ def create_app(rate_limit: int = 10) -> FastAPI:
     @api.get("/health")
     async def health():
         provider = configured_provider()
-        return {"status": "ok", "provider": provider.provider if provider else None}
+        return {"status": "ok", "provider": provider.provider if provider else None,
+                "version": os.getenv("RENDER_GIT_COMMIT", "local")[:7]}
 
     @api.post("/analyse", response_model=Analysis)
     async def analyse_request(request: AnalyseRequest, provider=Depends(configured_provider)):
