@@ -13,7 +13,7 @@ from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-from app.providers import ProviderError, configured_provider
+from app.providers import ProviderError, configured_provider, provider_trace
 from app.service import analyse
 
 EDGE = {"A02", "A03", "A04", "A05", "A06", "A07", "A11", "A14", "A16", "A17", "A21", "A24", "A26"}
@@ -58,6 +58,10 @@ def ratio(a, b):
     return a / b if b else None
 
 
+def metric_text(value):
+    return f"{value:.3f}" if value is not None else "N/A"
+
+
 async def run():
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-name", default=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
@@ -81,11 +85,16 @@ async def run():
         for case in cases:
             source = case["source"]
             start = perf_counter()
-            result = await analyse(source, provider)
+            trace = []
+            trace_token = provider_trace.set(trace)
+            try:
+                result = await analyse(source, provider)
+            finally:
+                provider_trace.reset(trace_token)
             latency = round((perf_counter() - start) * 1000)
             (target / (case["id"] + ".json")).write_text(
                 json.dumps({"source": source, "analysis": result.model_dump(),
-                            "latency_ms": latency}, indent=2, ensure_ascii=False), encoding="utf-8")
+                            "latency_ms": latency, "provider_trace": trace}, indent=2, ensure_ascii=False), encoding="utf-8")
             print(case["id"], result.mode, latency, "ms", flush=True)
             row = dict(id=case["id"], mode=result.mode, latency_ms=latency, expected=len(case["labels"]))
             if result.mode != "ai":
@@ -168,9 +177,9 @@ async def run():
     else:
         lines += ["", "| Matcher | Precision | Recall | F1 | Classification accuracy |", "|---|---|---|---|---|"]
         for name, m in report["metrics"].items():
-            lines.append(f"| {name} | {m['precision']:.3f} | {m['recall']:.3f} | {m['f1']:.3f} | "
-                         f"{(m['classification_accuracy'] or 0):.3f} |")
-        lines += ["", f"- Exact quote validity: {report['quote_validity']:.3f} ({totals['exact_quotes']}/{totals['predicted']})",
+            lines.append(f"| {name} | {metric_text(m['precision'])} | {metric_text(m['recall'])} | {metric_text(m['f1'])} | "
+                         f"{metric_text(m['classification_accuracy'])} |")
+        lines += ["", f"- Exact quote validity: {metric_text(report['quote_validity'])} ({totals['exact_quotes']}/{totals['predicted']})",
                   f"- Latency (AI cases): mean {report['mean_latency_ms']} ms, median {report['median_latency_ms']} ms, "
                   f"p90 {report['p90_latency_ms']} ms",
                   f"- Confirmed items needing manual adjudication: {len(review)} (listed in report.json)",

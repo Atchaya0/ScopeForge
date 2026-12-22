@@ -2,6 +2,7 @@ import asyncio
 import json
 import os
 import re
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Protocol, TypeVar
 
@@ -11,6 +12,7 @@ from pydantic import BaseModel
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env", interpolate=False)
 Model = TypeVar("Model", bound=BaseModel)
+provider_trace: ContextVar[list[dict[str, str]] | None] = ContextVar("provider_trace", default=None)
 
 
 class ProviderError(Exception):
@@ -89,7 +91,7 @@ class HostedProvider:
                 "max_completion_tokens": 6000,
             }
             if model.startswith("openai/gpt-oss"):
-                body["reasoning_effort"] = "low"
+                body["reasoning_effort"] = "medium" if model == "openai/gpt-oss-120b" else "low"
         async with httpx.AsyncClient(timeout=httpx.Timeout(13, connect=4), trust_env=False) as client:
             failure = "The AI provider was unavailable or returned invalid results."
             limited = False
@@ -117,7 +119,11 @@ class HostedProvider:
                         raw = "".join(part["text"] for part in parts if not part.get("thought"))
                     else:
                         raw = result["choices"][0]["message"]["content"]
-                    return schema.model_validate_json(raw)
+                    parsed = schema.model_validate_json(raw)
+                    trace = provider_trace.get()
+                    if trace is not None:
+                        trace.append({"provider": self.provider, "model": model, "schema": schema.__name__})
+                    return parsed
                 except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError):
                     if attempt < 2:
                         await asyncio.sleep(0.4)

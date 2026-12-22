@@ -83,7 +83,14 @@ def create_app(rate_limit: int = 10) -> FastAPI:
     @api.get("/health")
     async def health():
         provider = configured_provider()
+        configured_models = []
+        if provider:
+            for item in getattr(provider, "providers", [provider]):
+                configured_models.append(f"{item.provider}:{item.model}")
+                if item.fallback:
+                    configured_models.append(f"{item.provider}:{item.fallback}")
         return {"status": "ok", "provider": provider.provider if provider else None,
+                "models": configured_models,
                 "version": os.getenv("RENDER_GIT_COMMIT", "local")[:7]}
 
     @api.post("/analyse", response_model=Analysis)

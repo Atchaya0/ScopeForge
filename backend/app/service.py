@@ -1,9 +1,26 @@
 import asyncio
 import re
 from .decisions import compose, decide, score
+from .candidate_hints import augment_candidates
 from .evidence import EXTRACT, VERIFY, manual_flags, qualify, verify
 from .providers import Provider, ProviderError
 from .schemas import Analysis, Extraction, Verification
+
+
+async def review_candidates(source, candidates, provider):
+    payload = {
+        "source": source,
+        "required_ids": [item.id for item in candidates],
+        "candidates": [item.model_dump(exclude={"reason", "proposed_status"}) for item in candidates],
+    }
+    for attempt in range(2):
+        review = await provider.structured(VERIFY, payload, Verification)
+        if len(review.verdicts) == len(candidates) and {v.id for v in review.verdicts} == set(payload["required_ids"]):
+            return review
+        # Model-generated IDs occasionally drift. Request the exact required list once
+        # more, within the existing stage timeout. Never confirm unreviewed candidates.
+        payload["feedback"] = "Previous response had missing, duplicate or changed IDs. Copy every required_id exactly."
+    raise ProviderError("The verification response did not cover every candidate.")
 
 
 async def analyse(source: str, provider: Provider | None) -> Analysis:
@@ -19,11 +36,9 @@ async def analyse(source: str, provider: Provider | None) -> Analysis:
             candidates = qualify(source, extraction.candidates)
             if len(candidates) != len(extraction.candidates):
                 warnings.append("Some candidates were discarded because their evidence could not be uniquely verified.")
+            candidates = augment_candidates(source, candidates)
             if candidates:
-                review = await asyncio.wait_for(provider.structured(VERIFY, {
-                    "source": source,
-                    "candidates": [item.model_dump(exclude={"reason", "proposed_status"}) for item in candidates],
-                }, Verification), timeout=27)
+                review = await asyncio.wait_for(review_candidates(source, candidates, provider), timeout=27)
                 confirmed, unclear, exclusions = verify(source, candidates, review)
             project_type = extraction.project_type if confirmed or unclear or exclusions else project_type
             mode = "ai"

@@ -410,3 +410,61 @@ def test_dependency_inside_trailing_condition_stays_unclear():
     result = asyncio.run(analyse(text, FixtureProvider([scope, dependency])))
     assert [item.claim for item in result.confirmed] == ["Route planner"]
     assert [item.claim for item in result.unclear] == ["Location data"]
+
+
+def test_semantic_verifier_corrects_category_without_losing_supported_fact():
+    item = candidate("Response under 500 ms", "respond within 500 ms", "functionality")
+    result = asyncio.run(analyse("The API must respond within 500 ms.",
+        FixtureProvider([item], verdicts=[audit(item, category="quality")])))
+    assert len(result.confirmed) == 1
+    assert result.confirmed[0].category == "quality"
+    assert not result.deliverables
+
+
+def test_category_correction_cannot_rescue_unsupported_claim():
+    item = candidate("Stripe checkout", "Build a site", "functionality")
+    result = asyncio.run(analyse("Build a site.",
+        FixtureProvider([item], verdicts=[audit(item, category="payment", support="unsupported")])))
+    assert not result.confirmed and not result.deliverables
+
+
+def test_incomplete_verification_retries_once_and_recovers():
+    item = candidate("Website", "Build a website", "scope")
+
+    class RecoveringProvider(FixtureProvider):
+        async def structured(self, instruction, data, schema):
+            if schema is Verification and "feedback" not in data:
+                return Verification(verdicts=[])
+            return await super().structured(instruction, data, schema)
+
+    result = asyncio.run(analyse("Build a website.", RecoveringProvider([item])))
+    assert result.mode == "ai"
+    assert len(result.confirmed) == 1
+
+
+def test_lexical_suggestion_requires_independent_review():
+    from app.candidate_hints import augment_candidates
+    source = "Build a tablet app for Android."
+    scope = candidate("Tablet app", "tablet app", "scope")
+    items = augment_candidates(source, qualify(source, [scope]))
+    assert [item.quote for item in items if item.category == "platform"] == ["Android"]
+    hint = items[1]
+    result = asyncio.run(analyse(source, FixtureProvider([scope], verdicts=[
+        audit(scope), audit(hint, support="unsupported")
+    ])))
+    assert [item.claim for item in result.confirmed] == ["Tablet app"]
+    assert not any(item.category == "platform" for item in result.confirmed)
+
+
+def test_health_reports_configured_model_names_without_keys(monkeypatch):
+    monkeypatch.setenv("AI_PROVIDER", "groq")
+    monkeypatch.setenv("AI_MODEL", "openai/gpt-oss-120b")
+    monkeypatch.setenv("GROQ_API_KEY", "private-test-key")
+    monkeypatch.setenv("AI_FALLBACK_MODEL", "openai/gpt-oss-20b")
+    monkeypatch.setenv("AI_BACKUP_PROVIDER", "gemini")
+    monkeypatch.setenv("AI_BACKUP_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.setenv("GEMINI_API_KEY", "private-gemini-key")
+    response = TestClient(create_app()).get("/health")
+    assert response.json()["models"] == [
+        "groq:openai/gpt-oss-120b", "groq:openai/gpt-oss-20b", "gemini:gemini-3.5-flash-lite"]
+    assert "private-" not in response.text
