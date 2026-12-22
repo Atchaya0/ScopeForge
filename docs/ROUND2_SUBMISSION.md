@@ -36,3 +36,5 @@ Interactive client clarification would preserve decision provenance. Scope chang
 - https://scopeforgebridge.vercel.app
 - https://github.com/Atchaya0/ScopeForge
 - User trials are pending. ChatGPT and Codex assisted with planning, implementation, testing and documentation.
+
+Extended Round 2 testing: 43 Python tests and eight browser tests passed. The tuned 30-case rerun had 64.3% strict precision, 62.8% recall, 63.5% F1, 100% quote validity and 30/30 AI coverage. Fifteen fresh cases achieved 76.2% precision, 69.6% recall and 72.7% F1 (14/15 AI coverage). Prompt tuning and subsequent conditional fixes are documented in EVALUATION_REPORT.md. The final deployed revision ea5e2d4 passed a live conditional-scope request and a real provider-rate-limit recovery check. User trials remain pending because participants were unavailable.

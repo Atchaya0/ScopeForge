@@ -91,3 +91,7 @@ Groq documents default non-retention of inference inputs/outputs with exceptions
 Semantic verification is probabilistic and repeated evidence is conservatively discarded unless the model supplies a unique quotation. Decision applicability and risk are heuristics. Rate limits are per process. Provider quotas, retention and response latency depend on account and plan. The public workflow passed a signed-out Chrome check. Free hosting can delay the first request.
 
 See [deployment](docs/DEPLOYMENT.md), [features](docs/FEATURES.md), [Round 2 submission](docs/ROUND2_SUBMISSION.md) and the [Round 3 roadmap](docs/ROUND3_ROADMAP.md).
+
+## Extended Round 2 evaluation
+
+The complete tuned rerun improved strict recall from 51.2% to 62.8% and F1 from 57.9% to 63.5%, with precision decreasing from 66.7% to 64.3%. Fresh cases achieved 76.2% precision, 69.6% recall, 72.7% F1 and 100% quote validity with 14/15 cases in AI mode. See [evaluation evidence](docs/EVALUATION_REPORT.md) for methodology, limitations and final targeted fixes. The 43 Python and eight browser tests passed.

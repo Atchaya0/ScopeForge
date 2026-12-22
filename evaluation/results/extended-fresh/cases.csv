@@ -1,0 +1,16 @@
+id,mode,latency_ms,expected,predicted,exact_quotes,warning,strict_jaccard_matches,strict_jaccard_status_matches,span_overlap_matches,span_overlap_status_matches
+B01,manual,25033,4,0,0,The AI provider timed out. Manual review is active.,0,0,0,0
+B02,ai,26289,4,4,4,,3,3,3,3
+B03,ai,2610,4,4,4,,3,3,4,4
+B04,ai,2598,2,2,2,,1,0,2,1
+B05,ai,3148,4,4,4,,3,3,4,4
+B06,ai,2121,0,0,0,,0,0,0,0
+B07,ai,3246,3,3,3,,3,3,3,3
+B08,ai,3309,4,4,4,,4,4,4,4
+B09,ai,2646,3,3,3,,2,2,2,2
+B10,ai,3197,4,4,4,,2,2,2,2
+B11,ai,2140,3,2,2,,2,2,2,2
+B12,ai,2647,3,3,3,,2,2,3,3
+B13,ai,2081,3,3,3,,3,1,3,1
+B14,ai,2397,2,2,2,,2,2,2,2
+B15,ai,2363,3,4,4,,2,2,2,2

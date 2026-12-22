@@ -82,3 +82,8 @@ The CORS preflight passes only for the exact production origin and returns 400 f
 which the previous frontend reported as "Could not reach BriefReady". The optional `CORS_ORIGIN_REGEX` admits only
 this project's own Vercel deployment URLs. Deploy the latest commit by connecting Git or creating a deployment
 from `main`; "Redeploy" alone is not enough.
+
+
+## Extended Round 2 release
+
+Vercel was reconnected to Atchaya0/ScopeForge, and commit 0943396 deployed to production. The improved backend commit 60555dd was pushed and verified at /health. The public frontend uses the unchanged frontend code and the new backend. Signed-out Chrome verified HTTP 200 and AI-assisted analysis in 5.739 seconds.

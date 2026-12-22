@@ -1,0 +1,173 @@
+{
+  "status": "measured",
+  "dataset_size": 30,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "fallback_model": "gemini:gemini-3.5-flash-lite",
+  "live_ai_cases": 30,
+  "live_fallback_cases": 0,
+  "dataset": "held_out.json",
+  "simulated_outage_recovery": true,
+  "totals": {
+    "expected": 86,
+    "predicted": 84,
+    "exact_quotes": 84
+  },
+  "metrics": {
+    "strict_jaccard": {
+      "matches": 54,
+      "status_matches": 52,
+      "precision": 0.6428571428571429,
+      "recall": 0.627906976744186,
+      "f1": 0.6352941176470588,
+      "classification_accuracy": 0.9629629629629629,
+      "end_to_end_status_recall": 0.6046511627906976
+    },
+    "span_overlap": {
+      "matches": 62,
+      "status_matches": 58,
+      "precision": 0.7380952380952381,
+      "recall": 0.7209302325581395,
+      "f1": 0.7294117647058823,
+      "classification_accuracy": 0.9354838709677419,
+      "end_to_end_status_recall": 0.6744186046511628
+    }
+  },
+  "classification_confusion": {
+    "strict_jaccard": {
+      "unmatched -> confirmed": 19,
+      "confirmed -> confirmed": 39,
+      "confirmed -> missed": 20,
+      "exclusion -> exclusion": 3,
+      "unmatched -> unclear": 8,
+      "unclear -> missed": 9,
+      "unclear -> unclear": 10,
+      "exclusion -> unclear": 2,
+      "unmatched -> exclusion": 3,
+      "exclusion -> missed": 3
+    },
+    "span_overlap": {
+      "confirmed -> confirmed": 45,
+      "confirmed -> missed": 12,
+      "exclusion -> exclusion": 3,
+      "unmatched -> confirmed": 13,
+      "unmatched -> unclear": 6,
+      "unclear -> missed": 9,
+      "unclear -> unclear": 10,
+      "exclusion -> unclear": 2,
+      "unmatched -> exclusion": 3,
+      "exclusion -> missed": 3,
+      "confirmed -> unclear": 2
+    }
+  },
+  "confirmed_for_manual_review": [
+    {
+      "id": "A03",
+      "source": "We need an Android app for dispatchers. Add maps only if our location data covers the new routes.",
+      "category": "data",
+      "claim": "location data",
+      "quote": "location data",
+      "matched_label": null
+    },
+    {
+      "id": "A04",
+      "source": "Create a web app for applicant intake. Possibly include SMS reminders.",
+      "category": "scope",
+      "claim": "web app",
+      "quote": "web app",
+      "matched_label": null
+    },
+    {
+      "id": "A04",
+      "source": "Create a web app for applicant intake. Possibly include SMS reminders.",
+      "category": "functionality",
+      "claim": "applicant intake",
+      "quote": "applicant intake",
+      "matched_label": null
+    },
+    {
+      "id": "A09",
+      "source": "Give our inventory clerks a browser-based tool. A scan of the barcode should decrement stock by one.",
+      "category": "platform",
+      "claim": "browser-based",
+      "quote": "browser-based",
+      "matched_label": null
+    },
+    {
+      "id": "A12",
+      "source": "Build a web store with card checkout. Ship all orders outside the site.",
+      "category": "platform",
+      "claim": "web platform",
+      "quote": "web",
+      "matched_label": null
+    },
+    {
+      "id": "A13",
+      "source": "Create an AI-powered search app for employees. Index only our public handbook.",
+      "category": "functionality",
+      "claim": "search",
+      "quote": "search",
+      "matched_label": null
+    },
+    {
+      "id": "A13",
+      "source": "Create an AI-powered search app for employees. Index only our public handbook.",
+      "category": "functionality",
+      "claim": "index only our public handbook",
+      "quote": "Index only our public handbook.",
+      "matched_label": null
+    },
+    {
+      "id": "A17",
+      "source": "Need a React site for our photography business. No payments. No accounts.",
+      "category": "scope",
+      "claim": "React site",
+      "quote": "Need a React site",
+      "matched_label": null
+    },
+    {
+      "id": "A19",
+      "source": "Deliver a support triage dashboard. We accept it when an agent can assign a ticket to another agent.",
+      "category": "functionality",
+      "claim": "assign a ticket to another agent",
+      "quote": "an agent can assign a ticket to another agent",
+      "matched_label": null
+    },
+    {
+      "id": "A22",
+      "source": "Create a public museum site with French and English pages and a searchable exhibition calendar.",
+      "category": "scope",
+      "claim": "searchable exhibition calendar",
+      "quote": "searchable exhibition calendar",
+      "matched_label": null
+    },
+    {
+      "id": "A23",
+      "source": "Build an AI classifier for incoming emails. We supply 400 labelled examples. Host it on our cloud account.",
+      "category": "scope",
+      "claim": "AI classifier",
+      "quote": "AI classifier",
+      "matched_label": null
+    },
+    {
+      "id": "A23",
+      "source": "Build an AI classifier for incoming emails. We supply 400 labelled examples. Host it on our cloud account.",
+      "category": "functionality",
+      "claim": "classify incoming emails",
+      "quote": "AI classifier for incoming emails",
+      "matched_label": null
+    },
+    {
+      "id": "A23",
+      "source": "Build an AI classifier for incoming emails. We supply 400 labelled examples. Host it on our cloud account.",
+      "category": "ownership",
+      "claim": "we supply data",
+      "quote": "We supply 400 labelled examples",
+      "matched_label": null
+    }
+  ],
+  "quote_validity": 1.0,
+  "mean_latency_ms": 2801.1,
+  "median_latency_ms": 2896,
+  "p90_latency_ms": 3755
+}

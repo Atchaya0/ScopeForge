@@ -1,0 +1,31 @@
+id,mode,latency_ms,expected,predicted,warning,exact_quotes,strict_jaccard_matches,strict_jaccard_status_matches,span_overlap_matches,span_overlap_status_matches
+A01,ai,2093,3,2,,2,1,1,2,2
+A02,ai,3656,3,2,,2,2,2,2,2
+A03,ai,3854,4,4,,4,2,2,2,2
+A04,ai,2896,2,3,,3,1,1,0,0
+A05,ai,2837,2,1,,1,0,0,0,0
+A06,ai,646,0,0,,0,0,0,0,0
+A07,ai,1569,1,0,Some candidates were discarded because their evidence could not be uniquely verified.,0,0,0,0,0
+A08,ai,3560,3,3,,3,3,3,3,3
+A09,ai,3658,3,4,,4,2,2,3,3
+A10,ai,3065,3,3,,3,3,3,3,3
+A11,ai,2943,3,2,,2,1,1,2,2
+A12,ai,3313,4,5,,5,4,3,4,3
+A13,ai,3202,3,4,,4,2,2,2,2
+A14,ai,2008,3,3,,3,3,3,3,3
+A15,ai,2728,3,3,,3,3,3,3,3
+A16,ai,4240,3,3,,3,3,3,3,3
+A17,ai,2472,4,4,,4,1,1,1,1
+A18,ai,2740,3,4,,4,2,2,2,2
+A19,ai,2377,2,2,,2,1,1,1,1
+A20,ai,3062,3,3,,3,0,0,3,1
+A21,ai,2985,3,3,,3,2,2,3,3
+A22,ai,3171,3,3,,3,2,2,2,2
+A23,ai,3448,3,5,,5,2,2,2,2
+A24,ai,2212,4,4,,4,3,2,3,2
+A25,ai,1897,2,2,,2,2,2,2,2
+A26,ai,2438,3,2,,2,1,1,1,1
+A27,ai,2382,3,2,Some candidates were discarded because their evidence could not be uniquely verified.,2,0,0,2,2
+A28,ai,3755,3,3,,3,3,3,3,3
+A29,ai,2234,3,2,,2,2,2,2,2
+A30,ai,2592,4,3,,3,3,3,3,3

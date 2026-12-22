@@ -1,0 +1,371 @@
+{
+  "source": "Develop a mobile app for hikers. It must work offline and support iOS.",
+  "analysis": {
+    "project_type": "Mobile application",
+    "confirmed": [
+      {
+        "id": "c1",
+        "title": "mobile app",
+        "claim": "mobile app",
+        "quote": "mobile app",
+        "start": 10,
+        "end": 20,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c2",
+        "title": "hikers",
+        "claim": "hikers",
+        "quote": "hikers",
+        "start": 25,
+        "end": 31,
+        "category": "audience",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "audience",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c3",
+        "title": "work offline",
+        "claim": "work offline",
+        "quote": "work offline",
+        "start": 41,
+        "end": 53,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c4",
+        "title": "iOS",
+        "claim": "iOS",
+        "quote": "iOS",
+        "start": 66,
+        "end": 69,
+        "category": "platform",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "platform",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "exclusions": [],
+    "deliverables": [
+      {
+        "id": "c1",
+        "title": "mobile app",
+        "claim": "mobile app",
+        "quote": "mobile app",
+        "start": 10,
+        "end": 20,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c3",
+        "title": "work offline",
+        "claim": "work offline",
+        "quote": "work offline",
+        "start": 41,
+        "end": 53,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "readiness": 64,
+    "breakdown": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 1,
+        "points": 1,
+        "critical": false,
+        "requirement_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "platform",
+        "label": "Supported platforms",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 2,
+        "points": 2,
+        "critical": false,
+        "requirement_ids": [
+          "c4"
+        ]
+      }
+    ],
+    "status": "Needs clarification",
+    "critical_blockers": [
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      }
+    ],
+    "questions": [
+      {
+        "decision_id": "deadline",
+        "text": "What is the target delivery date, and is it fixed?",
+        "priority": 13,
+        "level": "High",
+        "impacts": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "reason": "Delivery timeline is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "acceptance",
+        "text": "What should we demonstrate for you to accept the work?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "reason": "Acceptance criteria is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "budget",
+        "text": "What budget range should the first release fit within?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "reason": "Budget is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "ownership",
+        "text": "Who supplies the materials and approves the finished work?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Ownership is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      }
+    ],
+    "brief": [
+      {
+        "title": "Project title",
+        "text": "mobile app"
+      },
+      {
+        "title": "Project overview",
+        "text": "Mobile application"
+      },
+      {
+        "title": "Confirmed objectives and scope",
+        "text": "- mobile app"
+      },
+      {
+        "title": "Functional requirements",
+        "text": "- work offline"
+      },
+      {
+        "title": "Target users",
+        "text": "- hikers"
+      },
+      {
+        "title": "Technology constraints",
+        "text": "- iOS"
+      },
+      {
+        "title": "Timeline",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Budget",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Ownership",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Acceptance criteria",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Confirmed exclusions",
+        "text": "None verified."
+      },
+      {
+        "title": "Deliverables",
+        "text": "- mobile app\n- work offline"
+      },
+      {
+        "title": "Unresolved decisions",
+        "text": "- Delivery timeline — To be confirmed.\n- Ownership — To be confirmed.\n- Acceptance criteria — To be confirmed.\n- Budget — To be confirmed."
+      },
+      {
+        "title": "Client clarification questions",
+        "text": "1. What is the target delivery date, and is it fixed?\n2. What should we demonstrate for you to accept the work?\n3. What budget range should the first release fit within?\n4. Who supplies the materials and approves the finished work?"
+      },
+      {
+        "title": "Original client request",
+        "text": "Develop a mobile app for hikers. It must work offline and support iOS."
+      }
+    ],
+    "mode": "ai",
+    "warnings": []
+  },
+  "latency_ms": 3309
+}

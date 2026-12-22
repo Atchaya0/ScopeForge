@@ -1,0 +1,457 @@
+{
+  "source": "Need a React site for our photography business. No payments. No accounts.",
+  "analysis": {
+    "project_type": "Business website",
+    "confirmed": [
+      {
+        "id": "c1",
+        "title": "React site",
+        "claim": "React site",
+        "quote": "Need a React site",
+        "start": 0,
+        "end": 17,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c2",
+        "title": "React",
+        "claim": "React",
+        "quote": "React site",
+        "start": 7,
+        "end": 17,
+        "category": "technology",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "technology",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "hosting",
+        "label": "Hosting responsibility",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "exclusions": [
+      {
+        "id": "c3",
+        "title": "No payments",
+        "claim": "No payments",
+        "quote": "No payments",
+        "start": 48,
+        "end": 59,
+        "category": "payment",
+        "polarity": "negative",
+        "reason": "The source explicitly rules this out.",
+        "deliverable": false,
+        "decision_id": "payment",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c4",
+        "title": "No accounts",
+        "claim": "No accounts",
+        "quote": "No accounts",
+        "start": 61,
+        "end": 72,
+        "category": "audience",
+        "polarity": "negative",
+        "reason": "The source explicitly rules this out.",
+        "deliverable": false,
+        "decision_id": "audience",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "c1",
+        "title": "React site",
+        "claim": "React site",
+        "quote": "Need a React site",
+        "start": 0,
+        "end": 17,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "readiness": 38,
+    "breakdown": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "payment",
+        "label": "Payment methods and provider",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 2,
+        "points": 2,
+        "critical": false,
+        "requirement_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "hosting",
+        "label": "Hosting responsibility",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "technology",
+        "label": "Technology constraints",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 1,
+        "points": 1,
+        "critical": false,
+        "requirement_ids": [
+          "c2"
+        ]
+      }
+    ],
+    "status": "Needs clarification",
+    "critical_blockers": [
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      }
+    ],
+    "questions": [
+      {
+        "decision_id": "functionality",
+        "text": "What actions must users be able to complete in the first release?",
+        "priority": 15,
+        "level": "High",
+        "impacts": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "reason": "Core functionality is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "deadline",
+        "text": "What is the target delivery date, and is it fixed?",
+        "priority": 13,
+        "level": "High",
+        "impacts": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "reason": "Delivery timeline is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "acceptance",
+        "text": "What should we demonstrate for you to accept the work?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "reason": "Acceptance criteria is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "budget",
+        "text": "What budget range should the first release fit within?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "reason": "Budget is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "hosting",
+        "text": "Who will provide and maintain the hosting environment?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Hosting responsibility is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "ownership",
+        "text": "Who supplies the materials and approves the finished work?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Ownership is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "audience",
+        "text": "Who will use the first release, and what are their main needs?",
+        "priority": 8,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          0,
+          0
+        ],
+        "reason": "Target users is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      }
+    ],
+    "brief": [
+      {
+        "title": "Project title",
+        "text": "React site"
+      },
+      {
+        "title": "Project overview",
+        "text": "Business website"
+      },
+      {
+        "title": "Confirmed objectives and scope",
+        "text": "- React site"
+      },
+      {
+        "title": "Functional requirements",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Target users",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Technology constraints",
+        "text": "- React"
+      },
+      {
+        "title": "Timeline",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Budget",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Ownership",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Acceptance criteria",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Confirmed exclusions",
+        "text": "- No payments\n- No accounts"
+      },
+      {
+        "title": "Deliverables",
+        "text": "- React site"
+      },
+      {
+        "title": "Unresolved decisions",
+        "text": "- Core functionality — To be confirmed.\n- Delivery timeline — To be confirmed.\n- Ownership — To be confirmed.\n- Acceptance criteria — To be confirmed.\n- Budget — To be confirmed.\n- Target users — To be confirmed.\n- Hosting responsibility — To be confirmed."
+      },
+      {
+        "title": "Client clarification questions",
+        "text": "1. What actions must users be able to complete in the first release?\n2. What is the target delivery date, and is it fixed?\n3. What should we demonstrate for you to accept the work?\n4. What budget range should the first release fit within?\n5. Who will provide and maintain the hosting environment?\n6. Who supplies the materials and approves the finished work?\n7. Who will use the first release, and what are their main needs?"
+      },
+      {
+        "title": "Original client request",
+        "text": "Need a React site for our photography business. No payments. No accounts."
+      }
+    ],
+    "mode": "ai",
+    "warnings": []
+  },
+  "latency_ms": 2472
+}

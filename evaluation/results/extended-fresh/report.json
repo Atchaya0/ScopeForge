@@ -1,0 +1,84 @@
+{
+  "status": "measured",
+  "dataset_size": 15,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "fallback_model": "gemini:gemini-3.5-flash-lite",
+  "live_ai_cases": 14,
+  "live_fallback_cases": 1,
+  "dataset": "fresh_round2.json",
+  "simulated_outage_recovery": true,
+  "totals": {
+    "expected": 46,
+    "predicted": 42,
+    "exact_quotes": 42
+  },
+  "metrics": {
+    "strict_jaccard": {
+      "matches": 32,
+      "status_matches": 29,
+      "precision": 0.7619047619047619,
+      "recall": 0.6956521739130435,
+      "f1": 0.7272727272727273,
+      "classification_accuracy": 0.90625,
+      "end_to_end_status_recall": 0.6304347826086957
+    },
+    "span_overlap": {
+      "matches": 36,
+      "status_matches": 33,
+      "precision": 0.8571428571428571,
+      "recall": 0.782608695652174,
+      "f1": 0.8181818181818182,
+      "classification_accuracy": 0.9166666666666666,
+      "end_to_end_status_recall": 0.717391304347826
+    }
+  },
+  "classification_confusion": {
+    "strict_jaccard": {
+      "confirmed -> confirmed": 24,
+      "unmatched -> unclear": 5,
+      "unclear -> missed": 5,
+      "unmatched -> confirmed": 3,
+      "confirmed -> missed": 4,
+      "confirmed -> unclear": 2,
+      "unmatched -> exclusion": 2,
+      "exclusion -> missed": 1,
+      "unclear -> unclear": 5,
+      "exclusion -> unclear": 1
+    },
+    "span_overlap": {
+      "confirmed -> confirmed": 25,
+      "unmatched -> unclear": 3,
+      "unclear -> missed": 3,
+      "confirmed -> unclear": 2,
+      "unclear -> unclear": 7,
+      "exclusion -> exclusion": 1,
+      "unmatched -> confirmed": 2,
+      "confirmed -> missed": 3,
+      "unmatched -> exclusion": 1,
+      "exclusion -> unclear": 1
+    }
+  },
+  "confirmed_for_manual_review": [
+    {
+      "id": "B09",
+      "source": "Build a public exhibition website. It must render each page in under two seconds. Our IT team will host it.",
+      "category": "functionality",
+      "claim": "render each page in under two seconds",
+      "quote": "render each page in under two seconds",
+      "matched_label": null
+    },
+    {
+      "id": "B10",
+      "source": "Create a searchable policy library. Index the PDF handbook only. Maybe add full-text OCR.",
+      "category": "functionality",
+      "claim": "index the PDF handbook",
+      "quote": "Index the PDF handbook only",
+      "matched_label": null
+    }
+  ],
+  "quote_validity": 1.0,
+  "mean_latency_ms": 4342.3,
+  "median_latency_ms": 2646,
+  "p90_latency_ms": 3309
+}

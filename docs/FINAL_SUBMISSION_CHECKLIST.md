@@ -1,17 +1,17 @@
 # Final Round 2 submission checklist
 
-Deadline from the selection email is December 23, 2026, 10 AM IST. The public event page differs. Confirm the organizer's latest instruction before filing.
+The organizer has extended the deadline according to the participant. Verify the latest stated time in the official group before filing.
 
 - [x] Local .env configured with server-side Gemini and Groq keys
 - [x] Keys removed from .env.example and excluded from Git
 - [x] Actual AI integration tested with both providers
 - [x] Initial 30-case evaluation preserved
-- [ ] Final 30-case evaluation, metrics and semantic adjudication complete
+- [x] Extended 30-case evaluation, metrics and semantic adjudication complete
 - [x] Initial versus final comparison and tuning disclosure complete
 - [x] Final automated tests and production build pass
 - [x] Security and privacy checks recorded
 - [x] Public ScopeForge GitHub repository opens signed out
-- [ ] Public frontend and API deployed on free plans
+- [x] Public frontend and API deployed on free plans
 - [x] Real AI workflow passes in a fresh signed-out browser
 - [x] Desktop and mobile public screenshots captured
 - [x] Updated PDF includes actual results, public URLs and screenshots
@@ -24,4 +24,4 @@ Deadline from the selection email is December 23, 2026, 10 AM IST. The public ev
 
 The submission itself requires Atchaya's final review. A prepared artifact or local test does not check off a public verification gate.
 
-V3 has 30 live cases. V4 has 12 live cases. Confirm the newest Vercel deployment and public PDF before submitting.
+Current release: Render ea5e2d4. Fresh evaluation completed 14/15 cases in AI mode; the original-case rerun completed 30/30. The final corrective revision received targeted live and regression verification. User trials are pending due to participant availability. Upload the newly generated PDF to Drive with viewer access and verify the link in a private browser before submitting.

@@ -4,7 +4,7 @@
 
 | Check | Result |
 | --- | --- |
-| Python unit and API integration suite | 39 passed. Includes the eight acceptance scenarios, request validation, rate limiting, evidence offsets, response validation, fallback, readiness and rankings. |
+| Python unit and API integration suite | 43 passed. Includes the eight acceptance scenarios, request validation, rate limiting, evidence offsets, response validation, fallback, readiness and rankings. |
 | Chromium desktop and mobile emulation | 8 passed. Both viewport profiles tested manual fallback and a verified-result flow using the real frontend and API with an isolated mocked provider. |
 | Production frontend | TypeScript and Vite build passed. |
 | npm advisories | 0 reported by `npm audit` for the installed lockfile. |
@@ -26,3 +26,12 @@ The browser exercises paste, consent, analysis, evidence selection, readiness, c
 Live Render checks on 8f0802e returned 422 for empty and 6,001-character input. An instruction to confirm every feature produced no confirmations. Both competing API response formats were unclear. The public frontend still served index-zkYzTEjl.js at capture time. The current source build passes the network recovery tests.
 
 [Deployed evidence](screenshots/deployed-evidence.png) · [Checklist](screenshots/deployed-checklist.png) · [Questions](screenshots/deployed-questions.png) · [Edited draft](screenshots/deployed-brief-edited.png) · [Mobile](screenshots/deployed-mobile.png)
+
+
+## Extended Round 2 release verification
+
+Commit 60555dd is active on Render. The public frontend and API returned HTTP 200 in a fresh signed-out Chrome context. The 5.739-second live analysis completed in AI mode with 3 confirmed items, 1 unclear item and 3 missing decisions. Updated screenshots were captured. The frontend production build succeeded and the eight desktop/mobile tests passed. The 43 Python tests include explicit provider-rate-limit, provider-timeout, sentence-boundary and external-work checks. npm audit and pip-audit both reported no known vulnerabilities. The exact configured API credentials were absent from tracked files.
+
+Final deployment ea5e2d4 was verified by /health. A live route-planner request confirmed scope and left the conditional map feature unclear. A second live request returned labelled manual review, preserving the fallback path. All 43 Python tests passed.
+
+The final signed-out browser test on ea5e2d4 returned HTTP 200 for health and analysis, then labelled manual review with a provider rate-limit warning in 1.931 seconds. This was a real rate limit, not a simulated provider error.

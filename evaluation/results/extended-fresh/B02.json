@@ -1,0 +1,424 @@
+{
+  "source": "Build a desktop inventory tool for Windows. Export stock totals as CSV. It should feel effortless.",
+  "analysis": {
+    "project_type": "Internal tool",
+    "confirmed": [
+      {
+        "id": "c1",
+        "title": "Build a desktop inventory tool",
+        "claim": "Build a desktop inventory tool",
+        "quote": "Build a desktop inventory tool",
+        "start": 0,
+        "end": 30,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c2",
+        "title": "Support Windows platform",
+        "claim": "Support Windows platform",
+        "quote": "for Windows",
+        "start": 31,
+        "end": 42,
+        "category": "platform",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "platform",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c3",
+        "title": "Export stock totals as CSV",
+        "claim": "Export stock totals as CSV",
+        "quote": "Export stock totals as CSV",
+        "start": 44,
+        "end": 70,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "unclear": [
+      {
+        "id": "c4",
+        "title": "It should feel effortless",
+        "claim": "It should feel effortless",
+        "quote": "It should feel effortless",
+        "start": 72,
+        "end": 97,
+        "category": "design",
+        "polarity": "positive",
+        "reason": "The source mentions this decision without settling its details.",
+        "deliverable": false,
+        "decision_id": "design",
+        "impact": "Low",
+        "question": "Which examples show the look and feel you want?"
+      }
+    ],
+    "missing": [
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "data",
+        "label": "Data sources",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "exclusions": [],
+    "deliverables": [
+      {
+        "id": "c1",
+        "title": "Build a desktop inventory tool",
+        "claim": "Build a desktop inventory tool",
+        "quote": "Build a desktop inventory tool",
+        "start": 0,
+        "end": 30,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c3",
+        "title": "Export stock totals as CSV",
+        "claim": "Export stock totals as CSV",
+        "quote": "Export stock totals as CSV",
+        "start": 44,
+        "end": 70,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "readiness": 53,
+    "breakdown": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "platform",
+        "label": "Supported platforms",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 2,
+        "points": 2,
+        "critical": false,
+        "requirement_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "data",
+        "label": "Data sources",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "design",
+        "label": "Design direction",
+        "state": "unclear",
+        "reason": "Source wording leaves this decision open.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": [
+          "c4"
+        ]
+      }
+    ],
+    "status": "Needs clarification",
+    "critical_blockers": [
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      }
+    ],
+    "questions": [
+      {
+        "decision_id": "deadline",
+        "text": "What is the target delivery date, and is it fixed?",
+        "priority": 13,
+        "level": "High",
+        "impacts": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "reason": "Delivery timeline is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "data",
+        "text": "What data should the application use, and who will provide access?",
+        "priority": 12,
+        "level": "High",
+        "impacts": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "reason": "Data sources is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "acceptance",
+        "text": "What should we demonstrate for you to accept the work?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "reason": "Acceptance criteria is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "ownership",
+        "text": "Who supplies the materials and approves the finished work?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Ownership is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "audience",
+        "text": "Who will use the first release, and what are their main needs?",
+        "priority": 8,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          0,
+          0
+        ],
+        "reason": "Target users is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "design",
+        "text": "Which examples show the look and feel you want?",
+        "priority": 7,
+        "level": "Low",
+        "impacts": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "reason": "Design direction is unclear. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      }
+    ],
+    "brief": [
+      {
+        "title": "Project title",
+        "text": "Build a desktop inventory tool"
+      },
+      {
+        "title": "Project overview",
+        "text": "Internal tool"
+      },
+      {
+        "title": "Confirmed objectives and scope",
+        "text": "- Build a desktop inventory tool"
+      },
+      {
+        "title": "Functional requirements",
+        "text": "- Export stock totals as CSV"
+      },
+      {
+        "title": "Non-functional requirements",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Target users",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Technology constraints",
+        "text": "- Support Windows platform"
+      },
+      {
+        "title": "Timeline",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Ownership",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Acceptance criteria",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Data and integrations",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Confirmed exclusions",
+        "text": "None verified."
+      },
+      {
+        "title": "Deliverables",
+        "text": "- Build a desktop inventory tool\n- Export stock totals as CSV"
+      },
+      {
+        "title": "Unresolved decisions",
+        "text": "- Delivery timeline — To be confirmed.\n- Ownership — To be confirmed.\n- Acceptance criteria — To be confirmed.\n- Target users — To be confirmed.\n- Data sources — To be confirmed.\n- Design direction — To be confirmed."
+      },
+      {
+        "title": "Client clarification questions",
+        "text": "1. What is the target delivery date, and is it fixed?\n2. What data should the application use, and who will provide access?\n3. What should we demonstrate for you to accept the work?\n4. Who supplies the materials and approves the finished work?\n5. Who will use the first release, and what are their main needs?\n6. Which examples show the look and feel you want?"
+      },
+      {
+        "title": "Original client request",
+        "text": "Build a desktop inventory tool for Windows. Export stock totals as CSV. It should feel effortless."
+      }
+    ],
+    "mode": "ai",
+    "warnings": []
+  },
+  "latency_ms": 26289
+}

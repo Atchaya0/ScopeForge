@@ -1,0 +1,318 @@
+{
+  "source": "Create a REST API using Python. It must support pagination. Do not include a graphical interface.",
+  "analysis": {
+    "project_type": "Software project",
+    "confirmed": [
+      {
+        "id": "c1",
+        "title": "REST API",
+        "claim": "REST API",
+        "quote": "REST API",
+        "start": 9,
+        "end": 17,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c2",
+        "title": "Python",
+        "claim": "Python",
+        "quote": "Python",
+        "start": 24,
+        "end": 30,
+        "category": "technology",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "technology",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c3",
+        "title": "support pagination",
+        "claim": "support pagination",
+        "quote": "support pagination",
+        "start": 40,
+        "end": 58,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "exclusions": [
+      {
+        "id": "c4",
+        "title": "graphical interface",
+        "claim": "graphical interface",
+        "quote": "graphical interface",
+        "start": 77,
+        "end": 96,
+        "category": "functionality",
+        "polarity": "negative",
+        "reason": "The source explicitly rules this out.",
+        "deliverable": false,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "c1",
+        "title": "REST API",
+        "claim": "REST API",
+        "quote": "REST API",
+        "start": 9,
+        "end": 17,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c3",
+        "title": "support pagination",
+        "claim": "support pagination",
+        "quote": "support pagination",
+        "start": 40,
+        "end": 58,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "readiness": 64,
+    "breakdown": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "technology",
+        "label": "Technology constraints",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 1,
+        "points": 1,
+        "critical": false,
+        "requirement_ids": [
+          "c2"
+        ]
+      }
+    ],
+    "status": "Needs clarification",
+    "critical_blockers": [
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      }
+    ],
+    "questions": [
+      {
+        "decision_id": "deadline",
+        "text": "What is the target delivery date, and is it fixed?",
+        "priority": 13,
+        "level": "High",
+        "impacts": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "reason": "Delivery timeline is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "acceptance",
+        "text": "What should we demonstrate for you to accept the work?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "reason": "Acceptance criteria is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "ownership",
+        "text": "Who supplies the materials and approves the finished work?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Ownership is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      }
+    ],
+    "brief": [
+      {
+        "title": "Project title",
+        "text": "REST API"
+      },
+      {
+        "title": "Project overview",
+        "text": "Software project"
+      },
+      {
+        "title": "Confirmed objectives and scope",
+        "text": "- REST API"
+      },
+      {
+        "title": "Functional requirements",
+        "text": "- support pagination"
+      },
+      {
+        "title": "Technology constraints",
+        "text": "- Python"
+      },
+      {
+        "title": "Timeline",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Ownership",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Acceptance criteria",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Confirmed exclusions",
+        "text": "- graphical interface"
+      },
+      {
+        "title": "Deliverables",
+        "text": "- REST API\n- support pagination"
+      },
+      {
+        "title": "Unresolved decisions",
+        "text": "- Delivery timeline — To be confirmed.\n- Ownership — To be confirmed.\n- Acceptance criteria — To be confirmed."
+      },
+      {
+        "title": "Client clarification questions",
+        "text": "1. What is the target delivery date, and is it fixed?\n2. What should we demonstrate for you to accept the work?\n3. Who supplies the materials and approves the finished work?"
+      },
+      {
+        "title": "Original client request",
+        "text": "Create a REST API using Python. It must support pagination. Do not include a graphical interface."
+      }
+    ],
+    "mode": "ai",
+    "warnings": []
+  },
+  "latency_ms": 3148
+}

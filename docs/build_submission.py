@@ -1,5 +1,6 @@
 """Generate the release PDF from repo root using reportlab."""
 from pathlib import Path
+import json
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
@@ -41,7 +42,7 @@ def page(number, tag, heading=None):
     PDF.setStrokeColor(LINE)
     PDF.line(49, 49, 563, 49)
     text("CODEWARRIORS INDIA 2026  /  ATCHAYA", 39, 8, MUTED, True)
-    text(f"0{number} / 04", 39, 8, MUTED, True, 65, 518)
+    text(f"0{number} / 06", 39, 8, MUTED, True, 65, 518)
 
 
 def block(y, heading, body):
@@ -65,6 +66,7 @@ page(1, "PRODUCT OVERVIEW")
 text("BriefReady", 679, 51, NAVY, True)
 text("Clarity before commitment.", 609, 22, TEAL, True)
 text("An evidence-grounded project brief workspace for freelancers, software developers and small agencies.", 564, 15, MUTED)
+text("CodeWarriors India 2026 | ScopeForge | Atchaya (solo participant)", 512, 10, TEAL, True)
 PDF.setFillColor(PALE)
 PDF.roundRect(49, 410, 514, 89, 10, fill=1, stroke=0)
 text("FROM AN INFORMAL REQUEST TO A REVIEWABLE SCOPE", 479, 10, TEAL, True, 470, 65)
@@ -79,7 +81,12 @@ y = screenshot("deployed-entry.png", 637, "Request workspace captured in Chromiu
 screenshot("deployed-evidence.png", y, "Live production review. Selecting the dashboard highlights its source evidence.")
 PDF.showPage()
 
-page(3, "IMPLEMENTATION", "From evidence to decisions")
+page(3, "APPLICATION SCREENSHOTS", "Actionable client review")
+y = screenshot("deployed-checklist.png", 637, "The checklist contains only verified deliverables. Exclusions are shown separately.")
+screenshot("deployed-questions.png", y, "Clarification questions are ranked by impact and can be reordered or copied.")
+PDF.showPage()
+
+page(4, "IMPLEMENTATION", "From evidence to decisions")
 y = block(631, "Architecture", "React, TypeScript, Vite and Tailwind &rarr; FastAPI and Pydantic &rarr; Gemini or Groq extraction &rarr; unique source spans &rarr; semantic verification &rarr; Python decision rules and brief composer.")
 y = block(y, "Evidence Lock", "The backend rejects missing and ambiguous source spans. A separate verification call checks the candidate meaning, category, polarity and conditions. Deterministic gates then control classification and confirmed deliverables.")
 y = block(y, "Explainable readiness", "Readiness is 100 times resolved applicable weight divided by total applicable weight. A critical open decision changes the status to Needs clarification. Irrelevant fields are excluded by the applicability rules.")
@@ -88,13 +95,33 @@ y = block(y, "Completed product workflow", "Consent, input validation, ambiguity
 block(y, "Privacy", "API keys stay on the server. The application keeps source and drafts in memory. An external AI provider receives source text only after consent, subject to its handling policy.")
 PDF.showPage()
 
-page(4, "VERIFICATION AND NEXT ROUND", "Release evidence")
-y = block(637, "Local verification", "39 Python tests passed. 8 Playwright tests passed across desktop Chromium and a mobile viewport. The Vite production build succeeded. Browser coverage used manual fallback and an isolated mocked provider. npm audit and pip-audit reported no known vulnerabilities.")
-y = block(y, "Model evaluation", "Groq GPT-OSS 120B completed 30/30 cases in v3. Strict precision was 66.7%, recall 51.2%, F1 57.9% and exact quote validity 66/66. Median latency was 2.822 seconds. The subsequent v4 run completed 12/30 in AI mode. Prompts and rules were tuned on this dataset. V3 missed precision and recall targets. Review flagged disputed XML and vague accessibility as unsafe confirmations.")
-y = block(y, "Changes from Round 1", "The proposed wireframes became a local application. The design gained a second semantic pass, two interchangeable providers, and an explicit recovery path. The scoring formulas and original no-storage scope were retained.")
+def evaluation_line(run_name):
+    result = json.loads((ROOT / "evaluation" / "results" / run_name / "report.json").read_text(encoding="utf-8"))
+    metric = result["metrics"]["strict_jaccard"]
+    span = result["metrics"]["span_overlap"]
+    return (
+        f"AI coverage {result['live_ai_cases']}/{result['dataset_size']}. "
+        f"Strict precision {metric['precision']:.1%}, recall {metric['recall']:.1%}, F1 {metric['f1']:.1%}. "
+        f"Span precision {span['precision']:.1%}, recall {span['recall']:.1%}, F1 {span['f1']:.1%}. "
+        f"Exact quotes {result['totals']['exact_quotes']}/{result['totals']['predicted']} "
+        f"({result['quote_validity']:.1%}); median AI latency {result['median_latency_ms']/1000:.2f}s."
+    )
+
+
+page(5, "VERIFICATION", "Measured release evidence")
+y = block(637, "Local verification", "43 Python tests and 8 Playwright tests passed. TypeScript and Vite production build passed. npm audit and pip-audit reported no known vulnerabilities.")
+y = block(y, "Original 30-case benchmark", "V3 strict precision 66.7%, recall 51.2%, F1 57.9%; exact quote validity 66/66. V4 completed 12/30 in AI mode.")
+y = block(y, "Extended 30-case benchmark (tuned)", evaluation_line("extended-tuned"))
+y = block(y, "Fresh 15-case benchmark", evaluation_line("extended-fresh"))
+y = block(y, "Method and limitations", "Fresh annotations preceded output. Two category errors were identified among 27 supported confirmations. One case timed out. Subsequent sentence-boundary and conditional-prefix fixes were informed by test output. The tuned run had one unsafe conditional confirmation among 58; its cause was corrected and regression tested. Both runs retain all reference labels in recall denominators. Prompt tuning is disclosed. The 90% precision and 80% recall targets remain aspirational.")
+block(y, "Public workflow", "The Vercel frontend completed a live analysis in 5.74 seconds on revision 60555dd. Final Render revision ea5e2d4 passed a targeted conditional-scope AI check; a subsequent signed-out browser request hit a real rate limit and entered labelled manual review in 1.93 seconds. ChatGPT and Codex assisted with planning, coding, testing and documentation.")
+PDF.showPage()
+
+page(6, "CHANGES AND NEXT ROUND", "From review to agreement")
+y = block(637, "Changes from Round 1", "The proposed wireframes became a public application. The design gained a second semantic pass, two interchangeable providers, explicit recovery paths, stronger coverage instructions and bounded failover. The scoring formulas and original no-storage scope were retained.")
 y = block(y, "Limitations", "Semantic review requires human oversight, especially on nuanced wording and repeated quotes. Readiness and risk scores are heuristics. User trials are pending.")
 y = block(y, "Round 3 roadmap", "Capture client answers with approval provenance. Compare source versions for scope changes. Link approved requirements to deliverables and measurable acceptance criteria.")
-block(y, "Live test and disclosure", "The signed-out production test returned two deliverables, one exclusion and one optional item. See page 1 for links. ChatGPT and Codex assisted with planning, coding, testing and documentation.")
+block(y, "User validation", "A short, consent-based comparison protocol for manual brief writing and BriefReady was prepared. Participants could not be recruited before the deadline; results remain pending.")
 PDF.showPage()
 PDF.save()
 print(TARGET)
