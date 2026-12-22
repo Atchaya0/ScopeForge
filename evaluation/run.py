@@ -63,11 +63,12 @@ async def run():
     parser.add_argument("--run-name", default=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
     parser.add_argument("--delay", type=float, default=15)
     parser.add_argument("--cases", default="", help="Comma-separated case ids (default: all)")
+    parser.add_argument("--dataset", default="held_out.json", help="Reference dataset filename")
     args = parser.parse_args()
     folder = ROOT / "evaluation"
     target = folder / "results" / args.run_name
     target.mkdir(parents=True, exist_ok=False)
-    cases = json.loads((folder / "datasets" / "held_out.json").read_text(encoding="utf-8"))
+    cases = json.loads((folder / "datasets" / args.dataset).read_text(encoding="utf-8"))
     if args.cases:
         wanted = set(args.cases.split(","))
         cases = [case for case in cases if case["id"] in wanted]
@@ -131,7 +132,7 @@ async def run():
                   model=provider.model if provider else None,
                   fallback_model=getattr(provider, "fallback", "") or None,
                   live_ai_cases=len(ai_rows), live_fallback_cases=len(rows) - len(ai_rows),
-                  simulated_outage_recovery=recovery.mode == "manual" and not recovery.confirmed,
+                  dataset=args.dataset, simulated_outage_recovery=recovery.mode == "manual" and not recovery.confirmed,
                   totals=totals, metrics={}, classification_confusion={k: dict(v) for k, v in confusion.items()},
                   confirmed_for_manual_review=review)
     if ai_rows:

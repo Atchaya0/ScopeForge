@@ -103,6 +103,8 @@ class HostedProvider:
                         raise ProviderError(f"The AI provider rejected the configuration or request (HTTP {reply.status_code}).")
                     if reply.status_code == 429:
                         limited = True
+                        if self.fallback and model == self.model:
+                            raise RateLimited()
                         wait = reply.headers.get("retry-after", "")
                         if attempt == 0 and wait.isdigit() and int(wait) <= 6:
                             await asyncio.sleep(int(wait) + 0.5)
@@ -137,7 +139,11 @@ class ChainProvider:
         error = ProviderError("The AI provider was unavailable or returned invalid results.")
         for provider in self.providers:
             try:
-                return await provider.structured(instruction, data, schema)
+                # Reserve time for each independent provider within the analysis-stage deadline.
+                timeout = 12 if provider is not self.providers[-1] else 13
+                return await asyncio.wait_for(provider.structured(instruction, data, schema), timeout)
+            except asyncio.TimeoutError:
+                error = ProviderError("The AI provider timed out.")
             except ProviderError as failure:
                 error = failure
         raise error

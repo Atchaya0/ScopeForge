@@ -367,3 +367,37 @@ def test_project_preview_origins_only_when_configured(monkeypatch):
     assert not allowed("https://scopeforgebridge.vercel.app.evil.com")
     monkeypatch.setenv("CORS_ORIGIN_REGEX", "^https://.*$")
     assert not allowed("https://evil.example")
+
+
+def test_outside_product_modifier_following_short_evidence():
+    text = "Build a shop. Dispatch orders outside the site."
+    item = candidate("Dispatch orders", "Dispatch orders", "functionality")
+    result = asyncio.run(analyse(text, FixtureProvider([item])))
+    assert not result.confirmed and not result.deliverables
+    assert len(result.unclear) == 1
+
+
+def test_backup_provider_recovers_from_timeout(monkeypatch):
+    from app.providers import ChainProvider
+
+    class SlowProvider(HostedProvider):
+        async def structured(self, *args):
+            raise asyncio.TimeoutError()
+
+    class HealthyProvider(HostedProvider):
+        async def structured(self, instruction, data, schema):
+            return Extraction(project_type="Software project", candidates=[])
+
+    chain = ChainProvider([SlowProvider("groq", "big", "key"),
+                           HealthyProvider("gemini", "g", "key")])
+    result = asyncio.run(chain.structured("rules", {"source": "x"}, Extraction))
+    assert not result.candidates
+
+
+def test_next_sentence_condition_does_not_invalidate_scope():
+    text = "Create a travel portal. If approved, add a currency converter."
+    scope = candidate("Travel portal", "Create a travel portal.", "scope")
+    feature = candidate("Currency converter", "add a currency converter", "functionality", "b")
+    result = asyncio.run(analyse(text, FixtureProvider([scope, feature])))
+    assert [item.claim for item in result.confirmed] == ["Travel portal"]
+    assert [item.claim for item in result.unclear] == ["Currency converter"]
