@@ -401,3 +401,12 @@ def test_next_sentence_condition_does_not_invalidate_scope():
     result = asyncio.run(analyse(text, FixtureProvider([scope, feature])))
     assert [item.claim for item in result.confirmed] == ["Travel portal"]
     assert [item.claim for item in result.unclear] == ["Currency converter"]
+
+
+def test_dependency_inside_trailing_condition_stays_unclear():
+    text = "Build a route planner. Add maps only if our location data is available."
+    scope = candidate("Route planner", "route planner", "scope")
+    dependency = candidate("Location data", "location data", "data", "b")
+    result = asyncio.run(analyse(text, FixtureProvider([scope, dependency])))
+    assert [item.claim for item in result.confirmed] == ["Route planner"]
+    assert [item.claim for item in result.unclear] == ["Location data"]

@@ -113,10 +113,12 @@ def adjacent_modifiers(source: str, item: Candidate) -> tuple[bool, bool]:
     # A modifier in the next sentence has no bearing on this claim.
     if item.quote.rstrip().endswith((".", "!", "?", ";")):
         after = ""
+    prefix = sentence_prefix(source, item.start)
     optional = bool(OPTIONAL.search(item.quote) or re.search(
         r"\b(?:maybe|optionally|possibly|perhaps|might|could consider)\s+$", before, re.I
     ) or re.match(r"\s+(?:only\s+)?(?:if|unless|depending on|subject to)\b", after, re.I)
-      or SENTENCE_CONDITION.match(sentence_prefix(source, item.start)))
+      or SENTENCE_CONDITION.match(prefix)
+      or re.search(r"\b(?:only if|if|unless|depending on|subject to)\b", prefix, re.I))
     negative = bool(NEGATED.search(item.quote) or re.search(
         r"\b(?:no|without|exclude|omit|don't|do not)\s+(?:(?:add|include|implement)\s+)?$",
         before, re.I
