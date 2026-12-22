@@ -1,0 +1,6 @@
+id,mode,latency_ms,expected,predicted,exact_quotes,warning,strict_jaccard_matches,strict_jaccard_status_matches,span_overlap_matches,span_overlap_status_matches
+A01,manual,5014,3,0,0,The verification response did not cover every candidate. Manual review is active.,0,0,0,0
+A02,manual,10181,3,0,0,The verification response did not cover every candidate. Manual review is active.,0,0,0,0
+A03,ai,7294,4,0,0,,0,0,0,0
+A12,manual,31335,4,0,0,AI analysis timed out. You can retry or continue with manual review.,0,0,0,0
+A23,ai,1536,3,0,0,,0,0,0,0

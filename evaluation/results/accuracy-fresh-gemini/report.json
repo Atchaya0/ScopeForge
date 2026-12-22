@@ -1,0 +1,71 @@
+{
+  "status": "measured",
+  "dataset_size": 12,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_model": null,
+  "live_ai_cases": 12,
+  "live_fallback_cases": 0,
+  "dataset": "accuracy_validation.json",
+  "simulated_outage_recovery": true,
+  "totals": {
+    "expected": 37,
+    "predicted": 38,
+    "exact_quotes": 38
+  },
+  "metrics": {
+    "strict_jaccard": {
+      "matches": 32,
+      "status_matches": 32,
+      "precision": 0.8421052631578947,
+      "recall": 0.8648648648648649,
+      "f1": 0.8533333333333334,
+      "classification_accuracy": 1.0,
+      "end_to_end_status_recall": 0.8648648648648649
+    },
+    "span_overlap": {
+      "matches": 36,
+      "status_matches": 36,
+      "precision": 0.9473684210526315,
+      "recall": 0.972972972972973,
+      "f1": 0.96,
+      "classification_accuracy": 1.0,
+      "end_to_end_status_recall": 0.972972972972973
+    }
+  },
+  "classification_confusion": {
+    "strict_jaccard": {
+      "confirmed -> confirmed": 25,
+      "exclusion -> exclusion": 1,
+      "unclear -> unclear": 6,
+      "unmatched -> confirmed": 4,
+      "unmatched -> exclusion": 1,
+      "confirmed -> missed": 3,
+      "exclusion -> missed": 1,
+      "unmatched -> unclear": 1,
+      "unclear -> missed": 1
+    },
+    "span_overlap": {
+      "confirmed -> confirmed": 28,
+      "exclusion -> exclusion": 1,
+      "unclear -> unclear": 7,
+      "unmatched -> exclusion": 1,
+      "exclusion -> missed": 1,
+      "unmatched -> confirmed": 1
+    }
+  },
+  "confirmed_for_manual_review": [
+    {
+      "id": "C10",
+      "source": "Create a forecasting service for planners. Train on our quarterly sales CSV. Host it on our managed server.",
+      "category": "functionality",
+      "claim": "Train on our quarterly sales CSV",
+      "quote": "Train on our quarterly sales CSV",
+      "matched_label": null
+    }
+  ],
+  "quote_validity": 1.0,
+  "mean_latency_ms": 12614.9,
+  "median_latency_ms": 13960,
+  "p90_latency_ms": 17052
+}

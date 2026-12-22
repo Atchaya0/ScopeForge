@@ -1,0 +1,369 @@
+{
+  "source": "Develop a catalogue site for collectors. Our curator will supply photographs and descriptions.",
+  "analysis": {
+    "project_type": "Business website",
+    "confirmed": [
+      {
+        "id": "cand_0",
+        "title": "Develop a catalogue site",
+        "claim": "Develop a catalogue site",
+        "quote": "Develop a catalogue site",
+        "start": 0,
+        "end": 24,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "cand_1",
+        "title": "Target users are collectors",
+        "claim": "Target users are collectors",
+        "quote": "for collectors",
+        "start": 25,
+        "end": 39,
+        "category": "audience",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "audience",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "cand_2",
+        "title": "Curator will supply photographs and descriptions",
+        "claim": "Curator will supply photographs and descriptions",
+        "quote": "Our curator will supply photographs and descriptions.",
+        "start": 41,
+        "end": 94,
+        "category": "ownership",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "ownership",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "hosting",
+        "label": "Hosting responsibility",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "exclusions": [],
+    "deliverables": [
+      {
+        "id": "cand_0",
+        "title": "Develop a catalogue site",
+        "claim": "Develop a catalogue site",
+        "quote": "Develop a catalogue site",
+        "start": 0,
+        "end": 24,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "readiness": 38,
+    "breakdown": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "cand_0"
+        ]
+      },
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 1,
+        "points": 1,
+        "critical": false,
+        "requirement_ids": [
+          "cand_2"
+        ]
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 1,
+        "points": 1,
+        "critical": false,
+        "requirement_ids": [
+          "cand_1"
+        ]
+      },
+      {
+        "id": "hosting",
+        "label": "Hosting responsibility",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "status": "Needs clarification",
+    "critical_blockers": [
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      }
+    ],
+    "questions": [
+      {
+        "decision_id": "functionality",
+        "text": "What actions must users be able to complete in the first release?",
+        "priority": 15,
+        "level": "High",
+        "impacts": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "reason": "Core functionality is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "deadline",
+        "text": "What is the target delivery date, and is it fixed?",
+        "priority": 13,
+        "level": "High",
+        "impacts": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "reason": "Delivery timeline is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "acceptance",
+        "text": "What should we demonstrate for you to accept the work?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "reason": "Acceptance criteria is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "budget",
+        "text": "What budget range should the first release fit within?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "reason": "Budget is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "hosting",
+        "text": "Who will provide and maintain the hosting environment?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Hosting responsibility is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      }
+    ],
+    "brief": [
+      {
+        "title": "Project title",
+        "text": "Develop a catalogue site"
+      },
+      {
+        "title": "Project overview",
+        "text": "Business website"
+      },
+      {
+        "title": "Confirmed objectives and scope",
+        "text": "- Develop a catalogue site"
+      },
+      {
+        "title": "Functional requirements",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Target users",
+        "text": "- Target users are collectors"
+      },
+      {
+        "title": "Timeline",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Budget",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Ownership",
+        "text": "- Curator will supply photographs and descriptions\nTo be confirmed."
+      },
+      {
+        "title": "Acceptance criteria",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Confirmed exclusions",
+        "text": "None verified."
+      },
+      {
+        "title": "Deliverables",
+        "text": "- Develop a catalogue site"
+      },
+      {
+        "title": "Unresolved decisions",
+        "text": "- Core functionality — To be confirmed.\n- Delivery timeline — To be confirmed.\n- Acceptance criteria — To be confirmed.\n- Budget — To be confirmed.\n- Hosting responsibility — To be confirmed."
+      },
+      {
+        "title": "Client clarification questions",
+        "text": "1. What actions must users be able to complete in the first release?\n2. What is the target delivery date, and is it fixed?\n3. What should we demonstrate for you to accept the work?\n4. What budget range should the first release fit within?\n5. Who will provide and maintain the hosting environment?"
+      },
+      {
+        "title": "Original client request",
+        "text": "Develop a catalogue site for collectors. Our curator will supply photographs and descriptions."
+      }
+    ],
+    "mode": "ai",
+    "warnings": []
+  },
+  "latency_ms": 3617
+}

@@ -60,6 +60,52 @@ The gain in recall comes with lower precision; the original quality targets rema
 
 [Full rerun report](../evaluation/results/extended-tuned/report.json)
 
+## Accuracy refinement: new validation set
+
+A further 12-case, 37-label validation set was annotated in [accuracy_validation.json](../evaluation/datasets/accuracy_validation.json) before observing any output on those cases. Prompt changes use the previous evaluation findings and specify atomicity, category distinctions, and consistent evidence granularity. A verifier may correct a category only where the claim itself is supported. Exact lexical suggestions for named platforms, technologies, monetary values and deadlines are sent to the same semantic verifier. Incomplete verification is retried once within the bounded stage timeout.
+
+| Metric | Gemini 3.5 Flash-Lite | Groq-first chain (GPT-OSS 120B medium, 20B and Gemini backups) |
+|---|---:|---:|
+| AI-mode coverage | 12/12 | 10/12 |
+| Strict precision | 32/38 (84.2%) | 30/34 (88.2%) |
+| Strict recall | 32/37 (86.5%) | 30/37 (81.1%) |
+| Strict F1 | 85.3% | 84.5% |
+| Span precision | 36/38 (94.7%) | 34/34 (100%) |
+| Span recall | 36/37 (97.3%) | 34/37 (91.9%) |
+| Span F1 | 96.0% | 95.8% |
+| Exact quote validity | 38/38 (100%) | 34/34 (100%) |
+| Strict classification accuracy | 32/32 (100%) | 30/30 (100%) |
+| Median AI-mode latency | 13.960s | 10.078s |
+
+The existing strict matcher and targets are unchanged. The Groq-first chain exceeded the strict recall goal but remains 1.8 percentage points below the strict precision goal. Both runs meet the numerical targets under the separately disclosed span matcher. One Gemini-confirmed item was a duplicate data action, and an exclusion was categorized incorrectly. All 29 Gemini confirmations were semantically supported. The Groq-first chain had zero flagged confirmed claims and no span-matched classification errors. Two requests fell back to manual mode, so availability remains a limitation.
+
+A five-case diagnostic pilot using Qwen completed 2/5 in AI mode and produced no extracted items. It was rejected. A five-case Gemini pilot achieved 75.0% strict precision and 70.6% strict recall (4/5 AI coverage). Results are preserved. Provider-specific attribution was not recorded for the first chain validation, so the chain metrics cannot be attributed solely to GPT-OSS 120B. The subsequent original-case rerun records the successful provider/model/schema for each stage.
+
+[Gemini validation](../evaluation/results/accuracy-fresh-gemini/report.json) | [Groq-first chain validation](../evaluation/results/accuracy-fresh-groq/report.json) | [Qwen pilot](../evaluation/results/qwen-pilot/report.json) | [Gemini pilot](../evaluation/results/gemini-accuracy-pilot/report.json)
+
+## Accuracy refinement: complete rerun and final validation
+
+The original 30-case set was rerun with the new extraction prompt, lexical suggestions, category correction and bounded verification retry. The provider chain completed 26/30 in AI mode, with four manual fallbacks. The 52 successful structured calls were recorded individually: 50 Gemini Flash-Lite, one GPT-OSS 120B and one GPT-OSS 20B. This was a chain evaluation under real Groq quota pressure.
+
+| Original-set metric | Previous extended rerun | Accuracy refinement |
+|---|---:|---:|
+| Strict precision | 64.3% | 71.4% (55/77) |
+| Strict recall | 62.8% | 64.0% (55/86) |
+| Strict F1 | 63.5% | 67.5% |
+| Span precision | 73.8% | 83.1% |
+| Span recall | 72.1% | 74.4% |
+| Span F1 | 72.9% | 78.5% |
+| Exact quote validity | 100% (84/84) | 100% (77/77) |
+| Median AI latency | 2.896 s | 8.906 s |
+
+Review of 53 confirmed records identified one subjective accessibility claim (A24) erroneously marked confirmed and an inferred community audience (A26) that warrants clarification. The accessibility issue was repaired with a deterministic suffix check and regression test. Other flagged items included genuine but unmatched or redundant claims. These are tuned results and do not establish independent generalization.
+
+After reviewing the fresh chain's broad scope/integration quotes, we added focused exact spans for those categories while preserving optionality, negation and correction context. A separate [eight-case dataset](../evaluation/datasets/evidence_focus_validation.json) was annotated before output. All 8/8 completed in AI mode. Strict precision 76.9% (20/26), recall 83.3% (20/24), F1 80.0%; span precision 80.8%, recall 87.5%, F1 84.0%; exact quotations 26/26. Both flagged confirmations (JSON format and Ubuntu users) were supported by the source, but were additional to the reference labels. Category and phrasing mismatches remained. Median latency was 13.809 s. The final accessibility suffix fix was applied after this live run and verified by regression test.
+
+The 90% strict precision target is unmet. The fresh 12-case chain met strict recall and both span targets, and the separate eight-case validation met the strict recall target. Performance varies by request and provider availability. Preserve all measured results rather than selecting a favorable subset.
+
+[Original-set rerun](../evaluation/results/accuracy-tuned-groq/report.json) | [Final eight-case validation](../evaluation/results/accuracy-evidence-focus/report.json)
+
 ## User trial protocol and feedback form
 
 Recruit 3–5 consenting freelancers or developers. Use anonymised synthetic prompts and have each participant develop a brief manually for one prompt and use BriefReady for a comparably difficult prompt. Rotate task order. Record completion and elapsed time, missed open decisions, and any unsupported commitments. Ask permission before collecting feedback, identify sessions by participant code, and replace any volunteered client data with synthetic details.

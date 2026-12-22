@@ -1,0 +1,51 @@
+{
+  "status": "measured",
+  "dataset_size": 5,
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "fallback_model": null,
+  "live_ai_cases": 2,
+  "live_fallback_cases": 3,
+  "dataset": "held_out.json",
+  "simulated_outage_recovery": true,
+  "totals": {
+    "expected": 17,
+    "predicted": 0,
+    "exact_quotes": 0
+  },
+  "metrics": {
+    "strict_jaccard": {
+      "matches": 0,
+      "status_matches": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "classification_accuracy": null,
+      "end_to_end_status_recall": 0.0
+    },
+    "span_overlap": {
+      "matches": 0,
+      "status_matches": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "classification_accuracy": null,
+      "end_to_end_status_recall": 0.0
+    }
+  },
+  "classification_confusion": {
+    "strict_jaccard": {
+      "confirmed -> missed": 6,
+      "unclear -> missed": 1
+    },
+    "span_overlap": {
+      "confirmed -> missed": 6,
+      "unclear -> missed": 1
+    }
+  },
+  "confirmed_for_manual_review": [],
+  "quote_validity": null,
+  "mean_latency_ms": 4415.0,
+  "median_latency_ms": 7294,
+  "p90_latency_ms": 7294
+}

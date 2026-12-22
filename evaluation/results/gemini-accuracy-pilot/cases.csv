@@ -1,0 +1,6 @@
+id,mode,latency_ms,expected,predicted,exact_quotes,warning,strict_jaccard_matches,strict_jaccard_status_matches,span_overlap_matches,span_overlap_status_matches
+A01,manual,38849,3,0,0,AI analysis timed out. You can retry or continue with manual review.,0,0,0,0
+A02,ai,21266,3,3,3,,3,3,2,2
+A03,ai,7790,4,5,5,,3,3,3,3
+A12,ai,4206,4,4,4,,4,3,4,3
+A23,ai,11108,3,4,4,,2,2,2,2

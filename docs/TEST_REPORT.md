@@ -35,3 +35,7 @@ Commit 60555dd is active on Render. The public frontend and API returned HTTP 20
 Final deployment ea5e2d4 was verified by /health. A live route-planner request confirmed scope and left the conditional map feature unclear. A second live request returned labelled manual review, preserving the fallback path. All 43 Python tests passed.
 
 The final signed-out browser test on ea5e2d4 returned HTTP 200 for health and analysis, then labelled manual review with a provider rate-limit warning in 1.931 seconds. This was a real rate limit, not a simulated provider error.
+
+## Further accuracy refinement
+
+51 backend tests passed, including independent category correction, lexical candidate verification, bounded verification retry, focused exact spans and subjective suffix handling. Eight Playwright tests and the Vite build passed before the final backend-only focus and suffix refinements. An attempt to repeat Playwright after those refinements was interrupted by automatic approval-review timeouts twice; the frontend code was unchanged. The final backend regression suite passed. All diagnostics and validation recordings are linked from EVALUATION_REPORT.md.

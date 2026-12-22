@@ -468,3 +468,31 @@ def test_health_reports_configured_model_names_without_keys(monkeypatch):
     assert response.json()["models"] == [
         "groq:openai/gpt-oss-120b", "groq:openai/gpt-oss-20b", "gemini:gemini-3.5-flash-lite"]
     assert "private-" not in response.text
+
+
+def test_scope_and_integration_evidence_uses_focused_exact_spans():
+    source = "Create a library portal for librarians. Connect with our existing directory service."
+    items = [
+        candidate("library portal", "Create a library portal for librarians", "scope"),
+        candidate("Directory integration", "Connect with our existing directory service.", "integration", "b"),
+    ]
+    focused = qualify(source, items)
+    assert [item.quote for item in focused] == ["library portal", "existing directory service"]
+    assert all(source[item.start:item.end] == item.quote for item in focused)
+
+
+def test_quote_focus_preserves_optional_and_excluded_context():
+    source = "Maybe build a library portal. Do not connect with our directory service."
+    items = [
+        candidate("library portal", "Maybe build a library portal", "scope"),
+        candidate("directory service", "Do not connect with our directory service", "integration", "b", "negative"),
+    ]
+    assert [item.quote for item in qualify(source, items)] == [item.quote for item in items]
+
+
+def test_subjective_suffix_prevents_quality_confirmation():
+    item = candidate("Navigation accessibility", "navigation accessibility", "quality")
+    result = asyncio.run(analyse("Improve navigation accessibility that feels good.",
+                                 FixtureProvider([item])))
+    assert not result.confirmed
+    assert [item.claim for item in result.unclear] == ["Navigation accessibility"]

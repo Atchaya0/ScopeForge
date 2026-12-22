@@ -161,8 +161,39 @@ def qualify(source: str, candidates: list[Candidate]) -> list[Candidate]:
     for item in candidates:
         bounds = span(source, item)
         if bounds and counts[item.id] == 1 and not INJECTION.search(clause(source, *bounds)):
-            found.append(item.model_copy(update={"start": bounds[0], "end": bounds[1]}))
+            item = item.model_copy(update={"start": bounds[0], "end": bounds[1]})
+            found.append(focus_evidence(source, item))
     return found
+
+
+def focus_evidence(source: str, item: Candidate) -> Candidate:
+    """Focus a positive artifact or integration quote on its identifying words.
+
+    Preserve complete conditional, exclusion, conflict and subjective wording.
+    The reviewer still receives the entire original request.
+    """
+    if (item.category not in {"scope", "integration"} or item.polarity != "positive"
+            or item.proposed_status != "confirmed" or item.condition.strip()
+            or any(pattern.search(item.quote) for pattern in (OPTIONAL, NEGATED, VAGUE, CORRECTION))):
+        return item
+    quote = item.quote
+    if item.category == "scope":
+        claim = item.claim.strip()
+        if len(claim) >= 3 and claim in quote and len(claim) < len(quote):
+            quote = claim
+        quote = re.sub(r"^(?:please\s+)?(?:build|create|make|develop|deliver|design|set up|give us|we need)\s+"
+                       r"(?:(?:a|an|the)\s+)?", "", quote, flags=re.I)
+    else:
+        quote = re.sub(r"^(?:please\s+)?(?:integrate|connect|interface)\s+(?:with|to)\s+"
+                       r"(?:(?:our|the|an|a)\s+)?", "", quote, flags=re.I)
+    quote = quote.strip().rstrip(".;").rstrip()
+    if not quote or quote == item.quote or quote not in item.quote:
+        return item
+    focused = item.model_copy(update={"quote": quote})
+    bounds = span(source, focused)
+    if bounds is None:
+        return item
+    return focused.model_copy(update={"start": bounds[0], "end": bounds[1]})
 
 
 def verify(source: str, candidates: list[Candidate], review: Verification):
@@ -205,7 +236,10 @@ def verify(source: str, candidates: list[Candidate], review: Verification):
         elif verdict.polarity != item.polarity or (verdict.polarity == "positive" and negative):
             reason = "The wording leaves the inclusion or exclusion uncertain."
         elif verdict.support != "explicit" or item.proposed_status == "unclear" or (
-            category in {"design", "deadline", "payment", "quality", "budget"} and VAGUE.search(item.quote)
+            category in {"design", "deadline", "payment", "quality", "budget"}
+            and (VAGUE.search(item.quote) or re.match(
+                r"\s+(?:(?:that|which)\s+)?(?:feels?|looks?|seems?)\s+(?:good|great|right|modern|intuitive)\b",
+                source[item.end:item.end + 55], re.I))
         ):
             reason = "The source mentions this decision without settling its details."
         key = (category, verdict.polarity, re.sub(r"\W+", "", item.claim.casefold()))

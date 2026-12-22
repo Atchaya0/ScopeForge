@@ -1,0 +1,301 @@
+{
+  "source": "An invoicing tool, please. We can spend at most ₹75,000. Go live by 20 February 2027.",
+  "analysis": {
+    "project_type": "Software project",
+    "confirmed": [
+      {
+        "id": "c1",
+        "title": "An invoicing tool",
+        "claim": "An invoicing tool",
+        "quote": "An invoicing tool",
+        "start": 0,
+        "end": 17,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c3",
+        "title": "Go live by 20 February 2027",
+        "claim": "Go live by 20 February 2027",
+        "quote": "20 February 2027",
+        "start": 68,
+        "end": 84,
+        "category": "deadline",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "deadline",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "hint-budget-48",
+        "title": "₹75,000.",
+        "claim": "₹75,000.",
+        "quote": "₹75,000.",
+        "start": 48,
+        "end": 56,
+        "category": "budget",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "budget",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "exclusions": [],
+    "deliverables": [
+      {
+        "id": "c1",
+        "title": "An invoicing tool",
+        "claim": "An invoicing tool",
+        "quote": "An invoicing tool",
+        "start": 0,
+        "end": 17,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "readiness": 55,
+    "breakdown": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 2,
+        "points": 2,
+        "critical": false,
+        "requirement_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 1,
+        "points": 1,
+        "critical": false,
+        "requirement_ids": [
+          "hint-budget-48"
+        ]
+      }
+    ],
+    "status": "Needs clarification",
+    "critical_blockers": [
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      }
+    ],
+    "questions": [
+      {
+        "decision_id": "functionality",
+        "text": "What actions must users be able to complete in the first release?",
+        "priority": 15,
+        "level": "High",
+        "impacts": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "reason": "Core functionality is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "acceptance",
+        "text": "What should we demonstrate for you to accept the work?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "reason": "Acceptance criteria is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "ownership",
+        "text": "Who supplies the materials and approves the finished work?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Ownership is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      }
+    ],
+    "brief": [
+      {
+        "title": "Project title",
+        "text": "An invoicing tool"
+      },
+      {
+        "title": "Project overview",
+        "text": "Software project"
+      },
+      {
+        "title": "Confirmed objectives and scope",
+        "text": "- An invoicing tool"
+      },
+      {
+        "title": "Functional requirements",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Timeline",
+        "text": "- Go live by 20 February 2027"
+      },
+      {
+        "title": "Budget",
+        "text": "- ₹75,000."
+      },
+      {
+        "title": "Ownership",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Acceptance criteria",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Confirmed exclusions",
+        "text": "None verified."
+      },
+      {
+        "title": "Deliverables",
+        "text": "- An invoicing tool"
+      },
+      {
+        "title": "Unresolved decisions",
+        "text": "- Core functionality — To be confirmed.\n- Ownership — To be confirmed.\n- Acceptance criteria — To be confirmed."
+      },
+      {
+        "title": "Client clarification questions",
+        "text": "1. What actions must users be able to complete in the first release?\n2. What should we demonstrate for you to accept the work?\n3. Who supplies the materials and approves the finished work?"
+      },
+      {
+        "title": "Original client request",
+        "text": "An invoicing tool, please. We can spend at most ₹75,000. Go live by 20 February 2027."
+      }
+    ],
+    "mode": "ai",
+    "warnings": [
+      "Some candidates were discarded because their evidence could not be uniquely verified."
+    ]
+  },
+  "latency_ms": 11172,
+  "provider_trace": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "schema": "Extraction"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "schema": "Verification"
+    }
+  ]
+}

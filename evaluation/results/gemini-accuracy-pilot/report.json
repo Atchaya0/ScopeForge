@@ -1,0 +1,86 @@
+{
+  "status": "measured",
+  "dataset_size": 5,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_model": null,
+  "live_ai_cases": 4,
+  "live_fallback_cases": 1,
+  "dataset": "held_out.json",
+  "simulated_outage_recovery": true,
+  "totals": {
+    "expected": 17,
+    "predicted": 16,
+    "exact_quotes": 16
+  },
+  "metrics": {
+    "strict_jaccard": {
+      "matches": 12,
+      "status_matches": 11,
+      "precision": 0.75,
+      "recall": 0.7058823529411765,
+      "f1": 0.7272727272727273,
+      "classification_accuracy": 0.9166666666666666,
+      "end_to_end_status_recall": 0.6470588235294118
+    },
+    "span_overlap": {
+      "matches": 11,
+      "status_matches": 10,
+      "precision": 0.6875,
+      "recall": 0.6470588235294118,
+      "f1": 0.6666666666666666,
+      "classification_accuracy": 0.9090909090909091,
+      "end_to_end_status_recall": 0.5882352941176471
+    }
+  },
+  "classification_confusion": {
+    "strict_jaccard": {
+      "confirmed -> confirmed": 10,
+      "exclusion -> exclusion": 1,
+      "unmatched -> unclear": 2,
+      "unclear -> missed": 1,
+      "exclusion -> unclear": 1,
+      "unmatched -> confirmed": 2,
+      "confirmed -> missed": 1
+    },
+    "span_overlap": {
+      "unmatched -> confirmed": 3,
+      "confirmed -> confirmed": 9,
+      "exclusion -> exclusion": 1,
+      "confirmed -> missed": 2,
+      "unmatched -> unclear": 2,
+      "unclear -> missed": 1,
+      "exclusion -> unclear": 1
+    }
+  },
+  "confirmed_for_manual_review": [
+    {
+      "id": "A02",
+      "source": "Build a searchable catalogue for our gallery. No checkout.",
+      "category": "scope",
+      "claim": "Build a catalogue for gallery",
+      "quote": "catalogue",
+      "matched_label": null
+    },
+    {
+      "id": "A23",
+      "source": "Build an AI classifier for incoming emails. We supply 400 labelled examples. Host it on our cloud account.",
+      "category": "scope",
+      "claim": "Build an AI classifier",
+      "quote": "Build an AI classifier",
+      "matched_label": null
+    },
+    {
+      "id": "A23",
+      "source": "Build an AI classifier for incoming emails. We supply 400 labelled examples. Host it on our cloud account.",
+      "category": "functionality",
+      "claim": "Classifier handles incoming emails",
+      "quote": "classifier for incoming emails",
+      "matched_label": null
+    }
+  ],
+  "quote_validity": 1.0,
+  "mean_latency_ms": 11092.5,
+  "median_latency_ms": 11108,
+  "p90_latency_ms": 21266
+}

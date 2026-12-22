@@ -1,0 +1,373 @@
+{
+  "source": "We want a read-only API that lists available court times. Do not implement reservations.",
+  "analysis": {
+    "project_type": "API/backend",
+    "confirmed": [
+      {
+        "id": "c1",
+        "title": "Develop a read-only API that lists available court times",
+        "claim": "Develop a read-only API that lists available court times",
+        "quote": "read-only API that lists available court times",
+        "start": 10,
+        "end": 56,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "hosting",
+        "label": "Hosting responsibility",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "integration",
+        "label": "External integrations",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "exclusions": [
+      {
+        "id": "c2",
+        "title": "Do not implement reservations",
+        "claim": "Do not implement reservations",
+        "quote": "Do not implement reservations.",
+        "start": 58,
+        "end": 88,
+        "category": "functionality",
+        "polarity": "negative",
+        "reason": "The source explicitly rules this out.",
+        "deliverable": false,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "c1",
+        "title": "Develop a read-only API that lists available court times",
+        "claim": "Develop a read-only API that lists available court times",
+        "quote": "read-only API that lists available court times",
+        "start": 10,
+        "end": 56,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "readiness": 25,
+    "breakdown": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "hosting",
+        "label": "Hosting responsibility",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "integration",
+        "label": "External integrations",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "status": "Needs clarification",
+    "critical_blockers": [
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 3,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      }
+    ],
+    "questions": [
+      {
+        "decision_id": "functionality",
+        "text": "What actions must users be able to complete in the first release?",
+        "priority": 15,
+        "level": "High",
+        "impacts": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "reason": "Core functionality is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "deadline",
+        "text": "What is the target delivery date, and is it fixed?",
+        "priority": 13,
+        "level": "High",
+        "impacts": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "reason": "Delivery timeline is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "integration",
+        "text": "Which external systems must connect, and who can provide access?",
+        "priority": 12,
+        "level": "High",
+        "impacts": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "reason": "External integrations is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "acceptance",
+        "text": "What should we demonstrate for you to accept the work?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "reason": "Acceptance criteria is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "hosting",
+        "text": "Who will provide and maintain the hosting environment?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Hosting responsibility is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "ownership",
+        "text": "Who supplies the materials and approves the finished work?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Ownership is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      }
+    ],
+    "brief": [
+      {
+        "title": "Project title",
+        "text": "Develop a read-only API that lists available court times"
+      },
+      {
+        "title": "Project overview",
+        "text": "API/backend"
+      },
+      {
+        "title": "Confirmed objectives and scope",
+        "text": "- Develop a read-only API that lists available court times"
+      },
+      {
+        "title": "Functional requirements",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Timeline",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Ownership",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Acceptance criteria",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Data and integrations",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Confirmed exclusions",
+        "text": "- Do not implement reservations"
+      },
+      {
+        "title": "Deliverables",
+        "text": "- Develop a read-only API that lists available court times"
+      },
+      {
+        "title": "Unresolved decisions",
+        "text": "- Core functionality — To be confirmed.\n- Delivery timeline — To be confirmed.\n- Ownership — To be confirmed.\n- Acceptance criteria — To be confirmed.\n- Hosting responsibility — To be confirmed.\n- External integrations — To be confirmed."
+      },
+      {
+        "title": "Client clarification questions",
+        "text": "1. What actions must users be able to complete in the first release?\n2. What is the target delivery date, and is it fixed?\n3. Which external systems must connect, and who can provide access?\n4. What should we demonstrate for you to accept the work?\n5. Who will provide and maintain the hosting environment?\n6. Who supplies the materials and approves the finished work?"
+      },
+      {
+        "title": "Original client request",
+        "text": "We want a read-only API that lists available court times. Do not implement reservations."
+      }
+    ],
+    "mode": "ai",
+    "warnings": []
+  },
+  "latency_ms": 4425,
+  "provider_trace": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "schema": "Extraction"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "schema": "Verification"
+    }
+  ]
+}

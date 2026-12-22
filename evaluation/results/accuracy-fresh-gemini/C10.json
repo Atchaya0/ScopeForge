@@ -1,0 +1,360 @@
+{
+  "source": "Create a forecasting service for planners. Train on our quarterly sales CSV. Host it on our managed server.",
+  "analysis": {
+    "project_type": "Software project",
+    "confirmed": [
+      {
+        "id": "c1",
+        "title": "Create a forecasting service",
+        "claim": "Create a forecasting service",
+        "quote": "Create a forecasting service",
+        "start": 0,
+        "end": 28,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c2",
+        "title": "Target users are planners",
+        "claim": "Target users are planners",
+        "quote": "for planners",
+        "start": 29,
+        "end": 41,
+        "category": "audience",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "audience",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c3",
+        "title": "Train on our quarterly sales CSV",
+        "claim": "Train on our quarterly sales CSV",
+        "quote": "Train on our quarterly sales CSV",
+        "start": 43,
+        "end": 75,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c4",
+        "title": "Use quarterly sales CSV as data",
+        "claim": "Use quarterly sales CSV as data",
+        "quote": "quarterly sales CSV",
+        "start": 56,
+        "end": 75,
+        "category": "data",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "data",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c5",
+        "title": "Host on our managed server",
+        "claim": "Host on our managed server",
+        "quote": "Host it on our managed server",
+        "start": 77,
+        "end": 106,
+        "category": "hosting",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "hosting",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "unclear": [],
+    "missing": [
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "exclusions": [],
+    "deliverables": [
+      {
+        "id": "c1",
+        "title": "Create a forecasting service",
+        "claim": "Create a forecasting service",
+        "quote": "Create a forecasting service",
+        "start": 0,
+        "end": 28,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c3",
+        "title": "Train on our quarterly sales CSV",
+        "claim": "Train on our quarterly sales CSV",
+        "quote": "Train on our quarterly sales CSV",
+        "start": 43,
+        "end": 75,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "readiness": 69,
+    "breakdown": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 1,
+        "points": 1,
+        "critical": false,
+        "requirement_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "hosting",
+        "label": "Hosting responsibility",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 1,
+        "points": 1,
+        "critical": false,
+        "requirement_ids": [
+          "c5"
+        ]
+      },
+      {
+        "id": "data",
+        "label": "Data sources",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 1,
+        "points": 1,
+        "critical": false,
+        "requirement_ids": [
+          "c4"
+        ]
+      }
+    ],
+    "status": "Needs clarification",
+    "critical_blockers": [
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      }
+    ],
+    "questions": [
+      {
+        "decision_id": "deadline",
+        "text": "What is the target delivery date, and is it fixed?",
+        "priority": 13,
+        "level": "High",
+        "impacts": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "reason": "Delivery timeline is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "acceptance",
+        "text": "What should we demonstrate for you to accept the work?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "reason": "Acceptance criteria is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "ownership",
+        "text": "Who supplies the materials and approves the finished work?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Ownership is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      }
+    ],
+    "brief": [
+      {
+        "title": "Project title",
+        "text": "Create a forecasting service"
+      },
+      {
+        "title": "Project overview",
+        "text": "Software project"
+      },
+      {
+        "title": "Confirmed objectives and scope",
+        "text": "- Create a forecasting service"
+      },
+      {
+        "title": "Functional requirements",
+        "text": "- Train on our quarterly sales CSV"
+      },
+      {
+        "title": "Target users",
+        "text": "- Target users are planners"
+      },
+      {
+        "title": "Timeline",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Ownership",
+        "text": "- Host on our managed server\nTo be confirmed."
+      },
+      {
+        "title": "Acceptance criteria",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Data and integrations",
+        "text": "- Use quarterly sales CSV as data"
+      },
+      {
+        "title": "Confirmed exclusions",
+        "text": "None verified."
+      },
+      {
+        "title": "Deliverables",
+        "text": "- Create a forecasting service\n- Train on our quarterly sales CSV"
+      },
+      {
+        "title": "Unresolved decisions",
+        "text": "- Delivery timeline — To be confirmed.\n- Ownership — To be confirmed.\n- Acceptance criteria — To be confirmed."
+      },
+      {
+        "title": "Client clarification questions",
+        "text": "1. What is the target delivery date, and is it fixed?\n2. What should we demonstrate for you to accept the work?\n3. Who supplies the materials and approves the finished work?"
+      },
+      {
+        "title": "Original client request",
+        "text": "Create a forecasting service for planners. Train on our quarterly sales CSV. Host it on our managed server."
+      }
+    ],
+    "mode": "ai",
+    "warnings": []
+  },
+  "latency_ms": 11023
+}

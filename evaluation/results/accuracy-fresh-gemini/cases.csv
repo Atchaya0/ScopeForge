@@ -1,0 +1,13 @@
+id,mode,latency_ms,expected,predicted,warning,exact_quotes,strict_jaccard_matches,strict_jaccard_status_matches,span_overlap_matches,span_overlap_status_matches
+C01,ai,9345,4,4,,4,4,4,4,4
+C02,ai,17052,4,4,,4,4,4,4,4
+C03,ai,15083,2,2,,2,2,2,2,2
+C04,ai,12572,4,4,,4,2,2,3,3
+C05,ai,7082,3,3,,3,3,3,3,3
+C06,ai,14565,3,3,,3,3,3,3,3
+C07,ai,6727,3,3,,3,3,3,3,3
+C08,ai,18720,0,0,,0,0,0,0,0
+C09,ai,15226,4,4,,4,3,3,4,4
+C10,ai,11023,4,5,,5,4,4,4,4
+C11,ai,13960,3,3,,3,2,2,3,3
+C12,ai,10024,3,3,,3,2,2,3,3

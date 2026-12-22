@@ -1,0 +1,439 @@
+{
+  "source": "Please ship a simple event page with a downloadable schedule PDF.",
+  "analysis": {
+    "project_type": "Business website",
+    "confirmed": [
+      {
+        "id": "c1",
+        "title": "Develop an event page",
+        "claim": "Develop an event page",
+        "quote": "simple event page",
+        "start": 14,
+        "end": 31,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c3",
+        "title": "Provide a downloadable schedule PDF",
+        "claim": "Provide a downloadable schedule PDF",
+        "quote": "downloadable schedule PDF",
+        "start": 39,
+        "end": 64,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "unclear": [
+      {
+        "id": "c2",
+        "title": "The event page has a simple design style",
+        "claim": "The event page has a simple design style",
+        "quote": "simple",
+        "start": 14,
+        "end": 20,
+        "category": "quality",
+        "polarity": "positive",
+        "reason": "The source mentions this decision without settling its details.",
+        "deliverable": false,
+        "decision_id": "quality",
+        "impact": "Medium",
+        "question": "How should we measure whether the stated quality expectations are met?"
+      }
+    ],
+    "missing": [
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "hosting",
+        "label": "Hosting responsibility",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "exclusions": [],
+    "deliverables": [
+      {
+        "id": "c1",
+        "title": "Develop an event page",
+        "claim": "Develop an event page",
+        "quote": "simple event page",
+        "start": 14,
+        "end": 31,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c3",
+        "title": "Provide a downloadable schedule PDF",
+        "claim": "Provide a downloadable schedule PDF",
+        "quote": "downloadable schedule PDF",
+        "start": 39,
+        "end": 64,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "readiness": 43,
+    "breakdown": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c3"
+        ]
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "hosting",
+        "label": "Hosting responsibility",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "quality",
+        "label": "Quality constraints",
+        "state": "unclear",
+        "reason": "Source wording leaves this decision open.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": [
+          "c2"
+        ]
+      }
+    ],
+    "status": "Needs clarification",
+    "critical_blockers": [
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      }
+    ],
+    "questions": [
+      {
+        "decision_id": "deadline",
+        "text": "What is the target delivery date, and is it fixed?",
+        "priority": 13,
+        "level": "High",
+        "impacts": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "reason": "Delivery timeline is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "acceptance",
+        "text": "What should we demonstrate for you to accept the work?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "reason": "Acceptance criteria is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "quality",
+        "text": "How should we measure whether the stated quality expectations are met?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "reason": "Quality constraints is unclear. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "budget",
+        "text": "What budget range should the first release fit within?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "reason": "Budget is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "hosting",
+        "text": "Who will provide and maintain the hosting environment?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Hosting responsibility is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "ownership",
+        "text": "Who supplies the materials and approves the finished work?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Ownership is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "audience",
+        "text": "Who will use the first release, and what are their main needs?",
+        "priority": 8,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          0,
+          0
+        ],
+        "reason": "Target users is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      }
+    ],
+    "brief": [
+      {
+        "title": "Project title",
+        "text": "Develop an event page"
+      },
+      {
+        "title": "Project overview",
+        "text": "Business website"
+      },
+      {
+        "title": "Confirmed objectives and scope",
+        "text": "- Develop an event page"
+      },
+      {
+        "title": "Functional requirements",
+        "text": "- Provide a downloadable schedule PDF"
+      },
+      {
+        "title": "Non-functional requirements",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Target users",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Timeline",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Budget",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Ownership",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Acceptance criteria",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Confirmed exclusions",
+        "text": "None verified."
+      },
+      {
+        "title": "Deliverables",
+        "text": "- Develop an event page\n- Provide a downloadable schedule PDF"
+      },
+      {
+        "title": "Unresolved decisions",
+        "text": "- Delivery timeline — To be confirmed.\n- Ownership — To be confirmed.\n- Acceptance criteria — To be confirmed.\n- Budget — To be confirmed.\n- Target users — To be confirmed.\n- Hosting responsibility — To be confirmed.\n- Quality constraints — To be confirmed."
+      },
+      {
+        "title": "Client clarification questions",
+        "text": "1. What is the target delivery date, and is it fixed?\n2. What should we demonstrate for you to accept the work?\n3. How should we measure whether the stated quality expectations are met?\n4. What budget range should the first release fit within?\n5. Who will provide and maintain the hosting environment?\n6. Who supplies the materials and approves the finished work?\n7. Who will use the first release, and what are their main needs?"
+      },
+      {
+        "title": "Original client request",
+        "text": "Please ship a simple event page with a downloadable schedule PDF."
+      }
+    ],
+    "mode": "ai",
+    "warnings": []
+  },
+  "latency_ms": 3863,
+  "provider_trace": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "schema": "Extraction"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "schema": "Verification"
+    }
+  ]
+}

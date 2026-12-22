@@ -1,0 +1,471 @@
+{
+  "source": "A student club website with a registration form, no newsletter, and accessibility that feels good.",
+  "analysis": {
+    "project_type": "Business website",
+    "confirmed": [
+      {
+        "id": "c1",
+        "title": "A student club website",
+        "claim": "A student club website",
+        "quote": "A student club website",
+        "start": 0,
+        "end": 22,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c2",
+        "title": "Registration form",
+        "claim": "Registration form",
+        "quote": "a registration form",
+        "start": 28,
+        "end": 47,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c4",
+        "title": "Accessibility",
+        "claim": "Accessibility",
+        "quote": "accessibility",
+        "start": 68,
+        "end": 81,
+        "category": "quality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": false,
+        "decision_id": "quality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "unclear": [
+      {
+        "id": "c5",
+        "title": "Accessibility feel",
+        "claim": "Accessibility feel",
+        "quote": "accessibility that feels good",
+        "start": 68,
+        "end": 97,
+        "category": "quality",
+        "polarity": "positive",
+        "reason": "The source mentions this decision without settling its details.",
+        "deliverable": false,
+        "decision_id": "quality",
+        "impact": "Medium",
+        "question": "How should we measure whether the stated quality expectations are met?"
+      }
+    ],
+    "missing": [
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "hosting",
+        "label": "Hosting responsibility",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      }
+    ],
+    "exclusions": [
+      {
+        "id": "c3",
+        "title": "Newsletter",
+        "claim": "Newsletter",
+        "quote": "no newsletter",
+        "start": 49,
+        "end": 62,
+        "category": "functionality",
+        "polarity": "negative",
+        "reason": "The source explicitly rules this out.",
+        "deliverable": false,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "deliverables": [
+      {
+        "id": "c1",
+        "title": "A student club website",
+        "claim": "A student club website",
+        "quote": "A student club website",
+        "start": 0,
+        "end": 22,
+        "category": "scope",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "scope",
+        "impact": "",
+        "question": ""
+      },
+      {
+        "id": "c2",
+        "title": "Registration form",
+        "claim": "Registration form",
+        "quote": "a registration form",
+        "start": 28,
+        "end": 47,
+        "category": "functionality",
+        "polarity": "positive",
+        "reason": "The source explicitly supports this claim.",
+        "deliverable": true,
+        "decision_id": "functionality",
+        "impact": "",
+        "question": ""
+      }
+    ],
+    "readiness": 43,
+    "breakdown": [
+      {
+        "id": "scope",
+        "label": "Project scope",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c1"
+        ]
+      },
+      {
+        "id": "functionality",
+        "label": "Core functionality",
+        "state": "resolved",
+        "reason": "Supported by verified source evidence.",
+        "weight": 3,
+        "points": 3,
+        "critical": false,
+        "requirement_ids": [
+          "c2"
+        ]
+      },
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      },
+      {
+        "id": "ownership",
+        "label": "Ownership",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "acceptance",
+        "label": "Acceptance criteria",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "budget",
+        "label": "Budget",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "audience",
+        "label": "Target users",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "hosting",
+        "label": "Hosting responsibility",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": []
+      },
+      {
+        "id": "quality",
+        "label": "Quality constraints",
+        "state": "unclear",
+        "reason": "Source wording leaves this decision open.",
+        "weight": 1,
+        "points": 0,
+        "critical": false,
+        "requirement_ids": [
+          "c5",
+          "c4"
+        ]
+      }
+    ],
+    "status": "Needs clarification",
+    "critical_blockers": [
+      {
+        "id": "deadline",
+        "label": "Delivery timeline",
+        "state": "missing",
+        "reason": "No verified decision appears in the source.",
+        "weight": 2,
+        "points": 0,
+        "critical": true,
+        "requirement_ids": []
+      }
+    ],
+    "questions": [
+      {
+        "decision_id": "deadline",
+        "text": "What is the target delivery date, and is it fixed?",
+        "priority": 13,
+        "level": "High",
+        "impacts": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "reason": "Delivery timeline is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": true
+      },
+      {
+        "decision_id": "acceptance",
+        "text": "What should we demonstrate for you to accept the work?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "reason": "Acceptance criteria is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "quality",
+        "text": "How should we measure whether the stated quality expectations are met?",
+        "priority": 10,
+        "level": "Medium",
+        "impacts": [
+          1,
+          2,
+          1,
+          1
+        ],
+        "reason": "Quality constraints is unclear. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "budget",
+        "text": "What budget range should the first release fit within?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          2,
+          1,
+          0
+        ],
+        "reason": "Budget is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "hosting",
+        "text": "Who will provide and maintain the hosting environment?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Hosting responsibility is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "ownership",
+        "text": "Who supplies the materials and approves the finished work?",
+        "priority": 9,
+        "level": "Medium",
+        "impacts": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "reason": "Ownership is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      },
+      {
+        "decision_id": "audience",
+        "text": "Who will use the first release, and what are their main needs?",
+        "priority": 8,
+        "level": "Medium",
+        "impacts": [
+          2,
+          1,
+          0,
+          0
+        ],
+        "reason": "Target users is missing. Ratings reflect scope, cost, time and dependencies.",
+        "critical": false
+      }
+    ],
+    "brief": [
+      {
+        "title": "Project title",
+        "text": "A student club website"
+      },
+      {
+        "title": "Project overview",
+        "text": "Business website"
+      },
+      {
+        "title": "Confirmed objectives and scope",
+        "text": "- A student club website"
+      },
+      {
+        "title": "Functional requirements",
+        "text": "- Registration form"
+      },
+      {
+        "title": "Non-functional requirements",
+        "text": "- Accessibility\nTo be confirmed."
+      },
+      {
+        "title": "Target users",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Timeline",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Budget",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Ownership",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Acceptance criteria",
+        "text": "To be confirmed."
+      },
+      {
+        "title": "Confirmed exclusions",
+        "text": "- Newsletter"
+      },
+      {
+        "title": "Deliverables",
+        "text": "- A student club website\n- Registration form"
+      },
+      {
+        "title": "Unresolved decisions",
+        "text": "- Delivery timeline — To be confirmed.\n- Ownership — To be confirmed.\n- Acceptance criteria — To be confirmed.\n- Budget — To be confirmed.\n- Target users — To be confirmed.\n- Hosting responsibility — To be confirmed.\n- Quality constraints — To be confirmed."
+      },
+      {
+        "title": "Client clarification questions",
+        "text": "1. What is the target delivery date, and is it fixed?\n2. What should we demonstrate for you to accept the work?\n3. How should we measure whether the stated quality expectations are met?\n4. What budget range should the first release fit within?\n5. Who will provide and maintain the hosting environment?\n6. Who supplies the materials and approves the finished work?\n7. Who will use the first release, and what are their main needs?"
+      },
+      {
+        "title": "Original client request",
+        "text": "A student club website with a registration form, no newsletter, and accessibility that feels good."
+      }
+    ],
+    "mode": "ai",
+    "warnings": []
+  },
+  "latency_ms": 7538,
+  "provider_trace": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "schema": "Extraction"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "schema": "Verification"
+    }
+  ]
+}

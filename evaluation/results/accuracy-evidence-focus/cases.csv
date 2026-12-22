@@ -1,0 +1,9 @@
+id,mode,latency_ms,expected,predicted,warning,exact_quotes,strict_jaccard_matches,strict_jaccard_status_matches,span_overlap_matches,span_overlap_status_matches
+D01,ai,14953,3,4,,4,3,3,3,3
+D02,ai,8174,4,4,,4,3,3,3,3
+D03,ai,6394,4,5,,5,4,4,4,4
+D04,ai,7305,3,3,,3,3,3,3,3
+D05,ai,18259,3,3,,3,3,3,3,3
+D06,ai,13809,3,3,,3,1,1,1,1
+D07,ai,8656,1,1,,1,1,1,1,1
+D08,ai,17006,3,3,,3,2,2,3,3

@@ -1,0 +1,55 @@
+{
+  "status": "measured",
+  "dataset_size": 12,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "fallback_model": "gemini:gemini-3.5-flash-lite",
+  "live_ai_cases": 10,
+  "live_fallback_cases": 2,
+  "dataset": "accuracy_validation.json",
+  "simulated_outage_recovery": true,
+  "totals": {
+    "expected": 37,
+    "predicted": 34,
+    "exact_quotes": 34
+  },
+  "metrics": {
+    "strict_jaccard": {
+      "matches": 30,
+      "status_matches": 30,
+      "precision": 0.8823529411764706,
+      "recall": 0.8108108108108109,
+      "f1": 0.8450704225352113,
+      "classification_accuracy": 1.0,
+      "end_to_end_status_recall": 0.8108108108108109
+    },
+    "span_overlap": {
+      "matches": 34,
+      "status_matches": 34,
+      "precision": 1.0,
+      "recall": 0.918918918918919,
+      "f1": 0.9577464788732394,
+      "classification_accuracy": 1.0,
+      "end_to_end_status_recall": 0.918918918918919
+    }
+  },
+  "classification_confusion": {
+    "strict_jaccard": {
+      "unmatched -> confirmed": 4,
+      "confirmed -> confirmed": 23,
+      "exclusion -> exclusion": 2,
+      "confirmed -> missed": 4,
+      "unclear -> unclear": 5
+    },
+    "span_overlap": {
+      "confirmed -> confirmed": 27,
+      "exclusion -> exclusion": 2,
+      "unclear -> unclear": 5
+    }
+  },
+  "confirmed_for_manual_review": [],
+  "quote_validity": 1.0,
+  "mean_latency_ms": 9207.4,
+  "median_latency_ms": 10078,
+  "p90_latency_ms": 14157
+}

@@ -1,0 +1,80 @@
+{
+  "status": "measured",
+  "dataset_size": 8,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "fallback_model": "gemini:gemini-3.5-flash-lite",
+  "live_ai_cases": 8,
+  "live_fallback_cases": 0,
+  "dataset": "evidence_focus_validation.json",
+  "simulated_outage_recovery": true,
+  "totals": {
+    "expected": 24,
+    "predicted": 26,
+    "exact_quotes": 26
+  },
+  "metrics": {
+    "strict_jaccard": {
+      "matches": 20,
+      "status_matches": 20,
+      "precision": 0.7692307692307693,
+      "recall": 0.8333333333333334,
+      "f1": 0.8,
+      "classification_accuracy": 1.0,
+      "end_to_end_status_recall": 0.8333333333333334
+    },
+    "span_overlap": {
+      "matches": 21,
+      "status_matches": 21,
+      "precision": 0.8076923076923077,
+      "recall": 0.875,
+      "f1": 0.84,
+      "classification_accuracy": 1.0,
+      "end_to_end_status_recall": 0.875
+    }
+  },
+  "classification_confusion": {
+    "strict_jaccard": {
+      "confirmed -> confirmed": 18,
+      "unmatched -> confirmed": 2,
+      "unclear -> unclear": 1,
+      "unmatched -> exclusion": 1,
+      "exclusion -> missed": 1,
+      "unmatched -> unclear": 3,
+      "unclear -> missed": 3,
+      "exclusion -> exclusion": 1
+    },
+    "span_overlap": {
+      "confirmed -> confirmed": 18,
+      "unmatched -> confirmed": 2,
+      "unclear -> unclear": 2,
+      "unmatched -> exclusion": 1,
+      "exclusion -> missed": 1,
+      "unmatched -> unclear": 2,
+      "unclear -> missed": 2,
+      "exclusion -> exclusion": 1
+    }
+  },
+  "confirmed_for_manual_review": [
+    {
+      "id": "D01",
+      "source": "Set up an appointment calendar. Connect with our existing booking API. Export appointments as JSON.",
+      "category": "technology",
+      "claim": "JSON",
+      "quote": "JSON",
+      "matched_label": null
+    },
+    {
+      "id": "D03",
+      "source": "Build a native application for Ubuntu users. Use Python. It must start within two seconds.",
+      "category": "audience",
+      "claim": "Target Ubuntu users",
+      "quote": "Ubuntu users",
+      "matched_label": null
+    }
+  ],
+  "quote_validity": 1.0,
+  "mean_latency_ms": 11819.5,
+  "median_latency_ms": 13809,
+  "p90_latency_ms": 18259
+}

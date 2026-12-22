@@ -42,7 +42,7 @@ def page(number, tag, heading=None):
     PDF.setStrokeColor(LINE)
     PDF.line(49, 49, 563, 49)
     text("CODEWARRIORS INDIA 2026  /  ATCHAYA", 39, 8, MUTED, True)
-    text(f"0{number} / 06", 39, 8, MUTED, True, 65, 518)
+    text(f"0{number} / 07", 39, 8, MUTED, True, 65, 518)
 
 
 def block(y, heading, body):
@@ -109,7 +109,7 @@ def evaluation_line(run_name):
 
 
 page(5, "VERIFICATION", "Measured release evidence")
-y = block(637, "Local verification", "43 Python tests and 8 Playwright tests passed. TypeScript and Vite production build passed. npm audit and pip-audit reported no known vulnerabilities.")
+y = block(637, "Local verification", "51 Python tests passed. Eight Playwright tests and the production build passed before the final backend-only evidence refinements. npm audit and pip-audit reported no known vulnerabilities in the preceding release.")
 y = block(y, "Original 30-case benchmark", "V3 strict precision 66.7%, recall 51.2%, F1 57.9%; exact quote validity 66/66. V4 completed 12/30 in AI mode.")
 y = block(y, "Extended 30-case benchmark (tuned)", evaluation_line("extended-tuned"))
 y = block(y, "Fresh 15-case benchmark", evaluation_line("extended-fresh"))
@@ -117,7 +117,16 @@ y = block(y, "Method and limitations", "Fresh annotations preceded output. Two c
 block(y, "Public workflow", "The Vercel frontend completed a live analysis in 5.74 seconds on revision 60555dd. Final Render revision ea5e2d4 passed a targeted conditional-scope AI check; a subsequent signed-out browser request hit a real rate limit and entered labelled manual review in 1.93 seconds. ChatGPT and Codex assisted with planning, coding, testing and documentation.")
 PDF.showPage()
 
-page(6, "CHANGES AND NEXT ROUND", "From review to agreement")
+page(6, "ACCURACY REFINEMENT", "Improved extraction coverage")
+y = block(637, "Original 30-case rerun (tuned)", evaluation_line("accuracy-tuned-groq"))
+y = block(y, "New 12-case validation (Groq-first chain)", evaluation_line("accuracy-fresh-groq"))
+y = block(y, "Same 12-case validation (Gemini)", evaluation_line("accuracy-fresh-gemini"))
+y = block(y, "Final new eight-case validation", evaluation_line("accuracy-evidence-focus"))
+y = block(y, "What changed", "More explicit atomicity instructions, exact-value suggestions verified independently, category correction, bounded verification retry, stronger GPT-OSS reasoning, focused evidence spans and a subjective suffix check. Prior test cases informed tuning. Final safety refinement passed regression tests.")
+block(y, "Interpretation", "Strict recall exceeds 80% on both new sets using the chain; strict precision remains below 90%. Both thresholds are met by the separately disclosed span matcher on the 12-case run. Availability and category errors remain limitations. Gemini handled 50 of 52 successful model calls in the tuned rerun because Groq was rate-limited.")
+PDF.showPage()
+
+page(7, "CHANGES AND NEXT ROUND", "From review to agreement")
 y = block(637, "Changes from Round 1", "The proposed wireframes became a public application. The design gained a second semantic pass, two interchangeable providers, explicit recovery paths, stronger coverage instructions and bounded failover. The scoring formulas and original no-storage scope were retained.")
 y = block(y, "Limitations", "Semantic review requires human oversight, especially on nuanced wording and repeated quotes. Readiness and risk scores are heuristics. User trials are pending.")
 y = block(y, "Round 3 roadmap", "Capture client answers with approval provenance. Compare source versions for scope changes. Link approved requirements to deliverables and measurable acceptance criteria.")

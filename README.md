@@ -95,3 +95,7 @@ See [deployment](docs/DEPLOYMENT.md), [features](docs/FEATURES.md), [Round 2 sub
 ## Extended Round 2 evaluation
 
 The complete tuned rerun improved strict recall from 51.2% to 62.8% and F1 from 57.9% to 63.5%, with precision decreasing from 66.7% to 64.3%. Fresh cases achieved 76.2% precision, 69.6% recall, 72.7% F1 and 100% quote validity with 14/15 cases in AI mode. See [evaluation evidence](docs/EVALUATION_REPORT.md) for methodology, limitations and final targeted fixes. The 43 Python and eight browser tests passed.
+
+### Accuracy refinement
+
+A new 12-case validation yielded 88.2% strict precision, 81.1% recall and 84.5% F1 for the Groq-first provider chain, with 100% span precision and exact quote validity. The original 30-case rerun yielded 71.4% strict precision, 64.0% recall and 67.5% F1. A further eight-case validation yielded 76.9% strict precision and 83.3% recall. All metrics, denominators, limitations and model availability are in [the evaluation report](docs/EVALUATION_REPORT.md). 51 backend tests passed.

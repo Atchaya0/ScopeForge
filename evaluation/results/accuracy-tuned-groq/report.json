@@ -1,0 +1,134 @@
+{
+  "status": "measured",
+  "dataset_size": 30,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "fallback_model": "gemini:gemini-3.5-flash-lite",
+  "live_ai_cases": 26,
+  "live_fallback_cases": 4,
+  "dataset": "held_out.json",
+  "simulated_outage_recovery": true,
+  "totals": {
+    "expected": 86,
+    "predicted": 77,
+    "exact_quotes": 77
+  },
+  "metrics": {
+    "strict_jaccard": {
+      "matches": 55,
+      "status_matches": 53,
+      "precision": 0.7142857142857143,
+      "recall": 0.6395348837209303,
+      "f1": 0.6748466257668712,
+      "classification_accuracy": 0.9636363636363636,
+      "end_to_end_status_recall": 0.6162790697674418
+    },
+    "span_overlap": {
+      "matches": 64,
+      "status_matches": 62,
+      "precision": 0.8311688311688312,
+      "recall": 0.7441860465116279,
+      "f1": 0.7852760736196319,
+      "classification_accuracy": 0.96875,
+      "end_to_end_status_recall": 0.7209302325581395
+    }
+  },
+  "classification_confusion": {
+    "strict_jaccard": {
+      "confirmed -> confirmed": 37,
+      "unmatched -> confirmed": 16,
+      "exclusion -> exclusion": 5,
+      "confirmed -> missed": 14,
+      "unclear -> unclear": 11,
+      "unmatched -> unclear": 5,
+      "unclear -> missed": 5,
+      "confirmed -> unclear": 1,
+      "exclusion -> unclear": 1,
+      "unmatched -> exclusion": 1,
+      "exclusion -> missed": 1
+    },
+    "span_overlap": {
+      "confirmed -> confirmed": 45,
+      "exclusion -> exclusion": 5,
+      "unclear -> unclear": 12,
+      "confirmed -> missed": 6,
+      "unmatched -> confirmed": 8,
+      "confirmed -> unclear": 1,
+      "exclusion -> unclear": 1,
+      "unmatched -> unclear": 4,
+      "unclear -> missed": 4,
+      "unmatched -> exclusion": 1,
+      "exclusion -> missed": 1
+    }
+  },
+  "confirmed_for_manual_review": [
+    {
+      "id": "A14",
+      "source": "Create a mobile ordering app. iOS only, no Android version.",
+      "category": "functionality",
+      "claim": "Mobile ordering functionality",
+      "quote": "ordering",
+      "matched_label": null
+    },
+    {
+      "id": "A17",
+      "source": "Need a React site for our photography business. No payments. No accounts.",
+      "category": "scope",
+      "claim": "React site",
+      "quote": "React site",
+      "matched_label": null
+    },
+    {
+      "id": "A18",
+      "source": "Please create something modern and scalable for our team.",
+      "category": "audience",
+      "claim": "Create for our team",
+      "quote": "our team",
+      "matched_label": null
+    },
+    {
+      "id": "A23",
+      "source": "Build an AI classifier for incoming emails. We supply 400 labelled examples. Host it on our cloud account.",
+      "category": "scope",
+      "claim": "Build an AI classifier",
+      "quote": "Build an AI classifier",
+      "matched_label": null
+    },
+    {
+      "id": "A23",
+      "source": "Build an AI classifier for incoming emails. We supply 400 labelled examples. Host it on our cloud account.",
+      "category": "functionality",
+      "claim": "Classify incoming emails",
+      "quote": "classifier for incoming emails",
+      "matched_label": null
+    },
+    {
+      "id": "A23",
+      "source": "Build an AI classifier for incoming emails. We supply 400 labelled examples. Host it on our cloud account.",
+      "category": "ownership",
+      "claim": "Client supplies 400 labelled examples",
+      "quote": "We supply 400 labelled examples",
+      "matched_label": null
+    },
+    {
+      "id": "A24",
+      "source": "A student club website with a registration form, no newsletter, and accessibility that feels good.",
+      "category": "quality",
+      "claim": "Accessibility",
+      "quote": "accessibility",
+      "matched_label": null
+    },
+    {
+      "id": "A26",
+      "source": "Release a basic booking portal for our community rooms. No card details should be stored.",
+      "category": "audience",
+      "claim": "Booking portal for our community",
+      "quote": "our community",
+      "matched_label": null
+    }
+  ],
+  "quote_validity": 1.0,
+  "mean_latency_ms": 10578.7,
+  "median_latency_ms": 8906,
+  "p90_latency_ms": 19324
+}
